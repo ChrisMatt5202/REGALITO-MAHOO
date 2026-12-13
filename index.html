@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Regalito</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    user-select: none;
+    color: #fff;
+  }
+  canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+  }
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 24px;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.72) 100%);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .overlay.fade-out {
+    opacity: 0;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 190, 210, 0.65);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: #fff;
+    text-shadow: 0 4px 28px rgba(242, 84, 132, 0.32);
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.68);
+  }
+  .arrow {
+    margin-top: 4px;
+    color: rgba(255, 214, 227, 0.85);
+    animation: floatDown 1.7s ease-in-out infinite;
+  }
+  @keyframes floatDown {
+    0%, 100% { transform: translateY(0); opacity: 0.55; }
+    50% { transform: translateY(8px); opacity: 1; }
+  }
+  .btn-enter {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 30px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    background: rgba(20, 14, 18, 0.68);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 185, 208, 0.34);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(235, 70, 120, 0.16);
+    cursor: pointer;
+    transition: all 0.28s ease;
+  }
+  .btn-enter:hover {
+    background: rgba(235, 70, 120, 0.22);
+    border-color: rgba(255, 210, 225, 0.65);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75), 0 0 32px rgba(242, 84, 132, 0.35);
+  }
+  .btn-enter:active {
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<main class="overlay" id="screen">
+  <span class="tag">Mini regalito de tu noviecito</span>
+  <h1>HOLAAA MI AMOOOOR</h1>
+  <p class="subtitle">Pulsa aquí para ver algo jiji</p>
+  <div class="arrow" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="4" x2="12" y2="19"></line>
+      <polyline points="6 13 12 19 18 13"></polyline>
+    </svg>
+  </div>
+  <a href="lirio.html" class="btn-enter" id="goBtn">PULSAAA 👉👈</a>
+</main>
+
+<script>
+// Fondo ambiental de partículas y líneas sutiles a juego con lirio.html
+const cv = document.getElementById('bg');
+const ctx = cv.getContext('2d');
+let W, H, DPR;
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth;
+  H = innerHeight;
+  cv.width = W * DPR;
+  cv.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+addEventListener('resize', resize);
+resize();
+
+const palette = [
+  [210, 22, 72],   // carmesí lirio
+  [242, 84, 132],  // rosa pétalo
+  [255, 219, 232], // blanco rosado
+  [120, 165, 68]   // verde tallo sutil
+];
+
+const particles = Array.from({ length: 110 }, (_, i) => {
+  const c = palette[i % palette.length];
+  return {
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: -0.12 - Math.random() * 0.28,
+    r: 1.1 + Math.random() * 1.6,
+    col: c,
+    phase: Math.random() * Math.PI * 2
+  };
+});
+
+let t = 0;
+function loop() {
+  t += 0.016;
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, W, H);
+
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.x += p.vx + Math.sin(t + p.phase) * 0.15;
+    p.y += p.vy;
+    if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+    if (p.x < -10) p.x = W + 10;
+    if (p.x > W + 10) p.x = -10;
+
+    // Líneas tenues horizontales tipo "point-lines"
+    for (let j = i + 1; j < particles.length; j++) {
+      const q = particles[j];
+      const dy = Math.abs(p.y - q.y);
+      const dx = Math.abs(p.x - q.x);
+      if (dy < 16 && dx < 160) {
+        ctx.strokeStyle = `rgba(255, 235, 240, ${(1 - dx / 160) * 0.11})`;
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.stroke();
+      }
+    }
+
+    const alpha = 0.45 + 0.45 * Math.sin(t * 1.8 + p.phase);
+    ctx.fillStyle = `rgba(${p.col[0]}, ${p.col[1]}, ${p.col[2]}, ${alpha})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+
+// Transición suave al pulsar el botón antes de abrir lirio.html
+document.getElementById('goBtn').addEventListener('click', function (e) {
+  e.preventDefault();
+  const href = this.getAttribute('href');
+  document.getElementById('screen').classList.add('fade-out');
+  setTimeout(() => { window.location.href = href; }, 420);
+});
+</script>
+</body>
+</html>
