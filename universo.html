@@ -153,52 +153,45 @@
   }
 
   /* ==========================================================================
-     2. LÍNEA DE TIEMPO SCRAPBOOK VINTAGE (PERGAMINO + CUERDA + LUCES + PINZAS)
+     2. LÍNEA DE TIEMPO SCRAPBOOK NOCTURNO (FONDO OSCURO + HILO DORADO + POLAROIDS)
      ========================================================================== */
   .scrapbook-section {
     max-width: 100%;
     width: 100%;
     margin: 0;
-    padding: 120px 22px 130px;
+    padding: 110px 20px 120px;
     border-radius: 0;
     position: relative;
     overflow: hidden;
-    color: #3a2718;
+    color: #f6ead6;
     background:
-      /* Transición suave superior (desde el fondo oscuro del contador) e inferior (hacia la sección de música) */
       linear-gradient(
         to bottom,
         #050407 0%,
-        rgba(5, 4, 7, 0.72) 5%,
-        rgba(243, 230, 207, 0) 13%,
-        rgba(228, 207, 169, 0) 87%,
-        rgba(5, 4, 7, 0.72) 95%,
+        rgba(18, 12, 16, 0.25) 12%,
+        rgba(18, 12, 16, 0.25) 88%,
         #050407 100%
       ),
-      radial-gradient(circle at 15% 15%, rgba(168, 128, 86, 0.22), transparent 34%),
-      radial-gradient(circle at 86% 26%, rgba(160, 118, 76, 0.20), transparent 38%),
-      radial-gradient(circle at 12% 82%, rgba(155, 114, 72, 0.24), transparent 36%),
-      radial-gradient(circle at 88% 86%, rgba(165, 124, 82, 0.22), transparent 34%),
-      linear-gradient(90deg, rgba(120, 88, 56, 0.14) 0%, transparent 8%, transparent 49.6%, rgba(105, 74, 45, 0.14) 50%, transparent 50.4%, transparent 92%, rgba(120, 88, 56, 0.14) 100%),
-      linear-gradient(180deg, #f3e6cf 0%, #ead8b8 50%, #e4cfa9 100%);
-    box-shadow: inset 0 0 90px rgba(132, 92, 52, 0.28);
+      radial-gradient(circle at 20% 22%, rgba(212, 163, 115, 0.08), transparent 42%),
+      radial-gradient(circle at 80% 72%, rgba(242, 122, 155, 0.07), transparent 45%),
+      linear-gradient(180deg, #0c090d 0%, #160f14 50%, #0c090d 100%);
   }
 
-  /* Filigranas de esquinas estilo libro antiguo */
+  /* Filigranas de esquinas en tono dorado/crema sutil */
   .scrap-corner {
     position: absolute;
-    width: 118px;
-    height: 118px;
-    color: rgba(112, 82, 52, 0.42);
+    width: 108px;
+    height: 108px;
+    color: rgba(235, 206, 168, 0.34);
     pointer-events: none;
     z-index: 1;
   }
-  .sc-tl { top: 76px; left: 16px; }
-  .sc-tr { top: 76px; right: 16px; transform: scaleX(-1); }
-  .sc-bl { bottom: 76px; left: 16px; transform: scaleY(-1); }
-  .sc-br { bottom: 76px; right: 16px; transform: scale(-1, -1); }
+  .sc-tl { top: 48px; left: 16px; }
+  .sc-tr { top: 48px; right: 16px; transform: scaleX(-1); }
+  .sc-bl { bottom: 48px; left: 16px; transform: scaleY(-1); }
+  .sc-br { bottom: 48px; right: 16px; transform: scale(-1, -1); }
 
-  /* Ilustraciones botánicas y estampilla de fondo */
+  /* Ilustraciones botánicas tenues sobre el fondo oscuro */
   .botanical-bg {
     position: absolute;
     inset: 0;
@@ -206,14 +199,14 @@
     height: 100%;
     pointer-events: none;
     z-index: 1;
-    opacity: 0.55;
+    opacity: 0.22;
   }
 
   .scrapbook-section .sec-tag {
     position: relative;
     z-index: 3;
-    color: #7c5838;
-    font-weight: 600;
+    color: #d9be9c;
+    font-weight: 500;
     letter-spacing: 0.24em;
   }
   .scrapbook-section .sec-title {
@@ -222,17 +215,17 @@
     font-family: "Cormorant Garamond", Georgia, serif;
     font-style: italic;
     font-weight: 600;
-    font-size: clamp(2.3rem, 6vw, 3.6rem);
-    color: #362212;
-    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
-    margin-bottom: 8px;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    color: #f4e6d2;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85), 0 0 24px rgba(217, 179, 130, 0.2);
+    margin-bottom: 10px;
   }
   .scrapbook-section .sec-sub {
     position: relative;
     z-index: 3;
-    color: #5e432c;
-    text-shadow: none;
-    margin-bottom: 46px;
+    color: rgba(244, 230, 210, 0.82);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    margin-bottom: 48px;
   }
 
   .timeline {
@@ -243,14 +236,38 @@
     gap: 54px;
     max-width: 820px;
     margin: 0 auto;
-    padding: 10px 0;
+    padding: 14px 0;
   }
 
-  /* Cuerda de yute con luces cálidas conectando las Polaroids */
+  /* Hilo vertical dorado central que atraviesa las Polaroids en móvil */
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: -16px;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(201, 156, 98, 0.65) 6%,
+      rgba(201, 156, 98, 0.65) 94%,
+      transparent 100%
+    );
+    box-shadow: 0 0 10px rgba(217, 172, 114, 0.25);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Cuerda de yute con luces cálidas conectando las Polaroids en escritorio */
   .twine-svg {
     display: none;
   }
   @media (min-width: 760px) {
+    .timeline::before {
+      display: none;
+    }
     .twine-svg {
       display: block;
       position: absolute;
@@ -287,33 +304,34 @@
     .tl-item:nth-of-type(4) { justify-content: flex-end; padding-right: 5%; margin-top: -12px; }
   }
 
-  /* Garabatos dibujados a mano alrededor de las fotos */
+  /* Garabatos dibujados a mano en tono crema/dorado suave sobre el fondo oscuro */
   .doodle-sketch {
     position: absolute;
     pointer-events: none;
-    color: #5b3f28;
-    opacity: 0.72;
+    color: rgba(235, 206, 168, 0.52);
     z-index: 2;
   }
 
   .polaroid-scene {
     position: relative;
-    width: 282px;
-    height: 356px;
+    width: min(306px, 84vw);
+    height: 386px;
     perspective: 1100px;
     cursor: pointer;
     z-index: 4;
   }
 
-  /* Cinta adhesiva washi tape / chincheta / pinza de madera */
+  /* Cinta adhesiva translúcida / chincheta dorada / pinza de madera */
   .tape-strip {
     position: absolute;
-    width: 74px;
+    width: 76px;
     height: 22px;
-    background: rgba(214, 190, 152, 0.72);
-    border-left: 1px dashed rgba(130, 100, 68, 0.35);
-    border-right: 1px dashed rgba(130, 100, 68, 0.35);
-    box-shadow: 0 2px 5px rgba(45, 30, 15, 0.16);
+    background: rgba(226, 208, 178, 0.42);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border-left: 1px dashed rgba(255, 240, 215, 0.35);
+    border-right: 1px dashed rgba(255, 240, 215, 0.35);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
     z-index: 6;
     pointer-events: none;
   }
@@ -324,14 +342,14 @@
 
   .brass-pin {
     position: absolute;
-    top: -7px;
+    top: -8px;
     left: 50%;
     transform: translateX(-50%);
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #f3d79b, #9c7438 70%, #593e18);
-    box-shadow: 0 3px 6px rgba(35, 20, 8, 0.45);
+    background: radial-gradient(circle at 35% 35%, #f7dfa6, #a87d3e 70%, #593e18);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
     z-index: 7;
     pointer-events: none;
   }
@@ -345,7 +363,7 @@
     height: 36px;
     border-radius: 3px;
     background: linear-gradient(90deg, #b88a58, #d4a774 45%, #9a6c3e);
-    box-shadow: 0 4px 8px rgba(35, 20, 8, 0.4);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
     z-index: 7;
     pointer-events: none;
   }
@@ -356,7 +374,7 @@
     right: 1px;
     top: 17px;
     height: 3px;
-    background: #6f665e;
+    background: #5c534b;
   }
 
   .polaroid-card {
@@ -374,39 +392,41 @@
     inset: 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    border-radius: 8px;
-    padding: 14px 14px 18px;
+    border-radius: 10px;
+    padding: 15px 15px 20px;
     box-shadow:
-      0 14px 28px rgba(48, 30, 14, 0.36),
-      0 2px 6px rgba(48, 30, 14, 0.22);
+      0 20px 44px rgba(0, 0, 0, 0.78),
+      0 0 24px rgba(217, 172, 114, 0.14);
     display: flex;
     flex-direction: column;
   }
   .polaroid-front {
-    background: linear-gradient(165deg, #fbf6ec 0%, #f1e5d0 100%);
-    border: 1px solid rgba(168, 134, 96, 0.38);
+    background:
+      radial-gradient(circle at 18% 85%, rgba(168, 132, 92, 0.18), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(168, 132, 92, 0.15), transparent 40%),
+      linear-gradient(165deg, #f8efe0 0%, #eadac0 100%);
+    border: 1px solid rgba(212, 180, 138, 0.55);
     color: #2c1d11;
-    transform: rotate(-1.6deg);
+    transform: rotate(-1.5deg);
   }
   .tl-item:nth-of-type(even) .polaroid-front {
-    transform: rotate(1.6deg);
+    transform: rotate(1.5deg);
   }
   .polaroid-photo {
     width: 100%;
-    height: 244px;
-    background: #231d19;
-    border-radius: 3px;
+    height: 266px;
+    background: #171316;
+    border-radius: 4px;
     overflow: hidden;
     position: relative;
-    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.55);
   }
-  /* Efecto vintage automático en todas las fotos Polaroid */
   .polaroid-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    filter: sepia(0.28) contrast(1.06) brightness(0.96) saturate(0.84);
+    filter: sepia(0.24) contrast(1.05) brightness(0.97) saturate(0.88);
     transition: filter 0.35s ease;
   }
   .polaroid-photo::after {
@@ -415,48 +435,48 @@
     inset: 0;
     pointer-events: none;
     background:
-      radial-gradient(circle at center, rgba(255, 225, 185, 0.08) 45%, rgba(28, 16, 10, 0.45) 100%),
-      linear-gradient(135deg, rgba(255, 200, 150, 0.14), rgba(110, 65, 90, 0.12));
+      radial-gradient(circle at center, rgba(255, 225, 185, 0.06) 45%, rgba(22, 14, 10, 0.42) 100%),
+      linear-gradient(135deg, rgba(255, 200, 150, 0.12), rgba(110, 65, 90, 0.10));
     mix-blend-mode: multiply;
   }
 
-  /* Tipografía cursiva manuscrita linda para las Polaroids */
   .polaroid-caption {
     margin-top: auto;
-    padding-top: 8px;
+    padding-top: 10px;
     text-align: center;
   }
   .polaroid-date {
     display: block;
     font-size: 9.5px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: #8c623e;
     font-weight: 600;
-    margin-bottom: 1px;
+    margin-bottom: 2px;
   }
   .polaroid-title {
     display: block;
     font-family: "Caveat", cursive;
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 700;
-    line-height: 1.08;
+    line-height: 1.05;
     color: #362213;
     letter-spacing: 0.01em;
   }
   .tap-hint {
     position: absolute;
-    bottom: 8px;
+    bottom: 10px;
     right: 10px;
     z-index: 2;
-    font-size: 10px;
-    color: rgba(255, 248, 238, 0.92);
-    background: rgba(34, 22, 14, 0.68);
-    padding: 3px 9px;
+    font-size: 10.5px;
+    color: rgba(255, 248, 238, 0.94);
+    background: rgba(18, 13, 15, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 4px 10px;
     border-radius: 999px;
   }
 
-  /* Reverso de la Polaroid estilo postal antigua */
   .polaroid-back {
     background: linear-gradient(160deg, #f6ead4 0%, #e7d4b3 100%);
     border: 1px solid rgba(154, 118, 80, 0.45);
@@ -470,14 +490,14 @@
   .polaroid-back h3 {
     margin: 0 0 10px;
     font-family: "Caveat", cursive;
-    font-size: 30px;
+    font-size: 31px;
     font-weight: 700;
     color: #6e3f20;
   }
   .polaroid-back p {
     margin: 0;
     font-family: "Caveat", cursive;
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 600;
     line-height: 1.35;
     color: #3d2817;
@@ -873,16 +893,26 @@
     position: relative;
     max-width: 100%;
     min-height: 100svh;
-    margin: 40px 0 0;
-    padding: 40px 20px;
-    background: #000;
+    margin: 0;
+    padding: 110px 20px 60px;
+    background: transparent;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
     text-align: center;
     overflow: hidden;
-    border-top: 1px solid rgba(255, 185, 208, 0.14);
+  }
+  .galactic-finale::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 180px;
+    background: linear-gradient(to bottom, #050407 0%, rgba(5, 4, 7, 0) 100%);
+    z-index: 1;
+    pointer-events: none;
   }
   #galaxyCanvas {
     position: absolute;
@@ -1006,7 +1036,7 @@
 </section>
 
 <!-- ========================================================================
-     2. LÍNEA DE TIEMPO SCRAPBOOK VINTAGE CON POLAROIDS Y TIPOGRAFÍA CURSIVA
+     2. LÍNEA DE TIEMPO SCRAPBOOK NOCTURNO CON POLAROIDS Y TIPOGRAFÍA CURSIVA
      ======================================================================== -->
 <section class="scrapbook-section" id="recuerdos">
   <!-- Filigranas decorativas en las 4 esquinas -->
@@ -1040,7 +1070,7 @@
   </svg>
 
   <!-- Flores prensadas y estampilla vintage de fondo -->
-  <svg class="botanical-bg" viewBox="0 0 900 1400" preserveAspectRatio="none" fill="none" stroke="#6f5136" stroke-width="1.4">
+  <svg class="botanical-bg" viewBox="0 0 900 1400" preserveAspectRatio="none" fill="none" stroke="#e6c89e" stroke-width="1.4">
     <!-- Flor superior izquierda -->
     <g transform="translate(85, 290) rotate(-14)">
       <path d="M0 130 Q-8 65 4 0"/>
@@ -1049,15 +1079,15 @@
       <ellipse cx="4" cy="22" rx="7" ry="13"/>
       <ellipse cx="-18" cy="0" rx="13" ry="7"/>
       <ellipse cx="26" cy="0" rx="13" ry="7"/>
-      <path d="M1 65 Q-24 52 -32 66 Q-18 76 1 65 Z" fill="rgba(111,81,54,0.16)"/>
-      <path d="M2 88 Q26 76 34 90 Q20 100 2 88 Z" fill="rgba(111,81,54,0.16)"/>
+      <path d="M1 65 Q-24 52 -32 66 Q-18 76 1 65 Z" fill="rgba(230,200,158,0.16)"/>
+      <path d="M2 88 Q26 76 34 90 Q20 100 2 88 Z" fill="rgba(230,200,158,0.16)"/>
     </g>
     <!-- Estampilla inferior izquierda -->
     <g transform="translate(150, 1275) rotate(-6)">
-      <rect x="0" y="0" width="84" height="68" rx="4" stroke-dasharray="4 3" fill="rgba(255,248,236,0.45)"/>
+      <rect x="0" y="0" width="84" height="68" rx="4" stroke-dasharray="4 3" fill="rgba(255,248,236,0.08)"/>
       <rect x="8" y="8" width="68" height="52" stroke-width="1"/>
-      <path d="M16 46 L34 26 L48 40 L60 30 L70 46 Z" fill="rgba(111,81,54,0.2)"/>
-      <circle cx="26" cy="20" r="4" fill="rgba(111,81,54,0.3)"/>
+      <path d="M16 46 L34 26 L48 40 L60 30 L70 46 Z" fill="rgba(230,200,158,0.2)"/>
+      <circle cx="26" cy="20" r="4" fill="rgba(230,200,158,0.3)"/>
     </g>
     <!-- Ramita inferior izquierda -->
     <g transform="translate(95, 1180) rotate(-18)">
@@ -1086,20 +1116,18 @@
       </defs>
 
       <!-- Tramo 1: Polaroid 1 -> Polaroid 2 -->
-      <path d="M 275 145 Q 460 325 745 305" stroke="#7c5636" stroke-width="4" stroke-linecap="round"/>
-      <path d="M 275 145 Q 460 325 745 305" stroke="#b3885e" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <!-- Lazo decorativo derecha -->
-      <path d="M 745 305 C 765 282, 795 292, 760 310 C 795 322, 775 344, 745 305" stroke="#7c5636" stroke-width="3"/>
+      <path d="M 275 145 Q 460 325 745 305" stroke="#a67c52" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 275 145 Q 460 325 745 305" stroke="#dfb98a" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M 745 305 C 765 282, 795 292, 760 310 C 795 322, 775 344, 745 305" stroke="#a67c52" stroke-width="3"/>
 
       <!-- Tramo 2: Polaroid 2 -> Polaroid 3 -->
-      <path d="M 555 460 Q 355 620 95 615" stroke="#7c5636" stroke-width="4" stroke-linecap="round"/>
-      <path d="M 555 460 Q 355 620 95 615" stroke="#b3885e" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <!-- Lazo decorativo izquierda -->
-      <path d="M 95 615 C 72 590, 44 602, 78 620 C 44 634, 66 654, 95 615" stroke="#7c5636" stroke-width="3"/>
+      <path d="M 555 460 Q 355 620 95 615" stroke="#a67c52" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 555 460 Q 355 620 95 615" stroke="#dfb98a" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M 95 615 C 72 590, 44 602, 78 620 C 44 634, 66 654, 95 615" stroke="#a67c52" stroke-width="3"/>
 
       <!-- Tramo 3: Polaroid 3 -> Polaroid 4 -->
-      <path d="M 320 770 Q 490 955 755 945" stroke="#7c5636" stroke-width="4" stroke-linecap="round"/>
-      <path d="M 320 770 Q 490 955 755 945" stroke="#b3885e" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M 320 770 Q 490 955 755 945" stroke="#a67c52" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 320 770 Q 490 955 755 945" stroke="#dfb98a" stroke-width="1.5" stroke-dasharray="5 4"/>
 
       <!-- Bombillitas cálidas sobre la cuerda -->
       <circle class="fairy-bulb" cx="355" cy="212" r="13" fill="url(#warmBulb)"/>
@@ -1123,10 +1151,10 @@
         <span class="tape-strip tape-br"></span>
 
         <!-- Garabato espiral y estrellitas -->
-        <svg class="doodle-sketch" style="right:-54px;top:36px;width:44px;height:44px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6">
+        <svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/>
         </svg>
-        <svg class="doodle-sketch" style="right:-56px;bottom:48px;width:48px;height:48px" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.8">
+        <svg class="doodle-sketch" style="right:-48px;bottom:48px;width:44px;height:44px" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M8 12 C18 35, 34 32, 28 20 C22 10, 14 28, 32 42 C44 50, 52 44, 54 38"/>
         </svg>
 
@@ -1156,7 +1184,7 @@
         <span class="tape-strip tape-bl"></span>
 
         <!-- Corazoncito dibujado a mano -->
-        <svg class="doodle-sketch" style="left:-48px;top:92px;width:36px;height:36px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+        <svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/>
         </svg>
 
@@ -1186,7 +1214,7 @@
         <span class="tape-strip tape-br"></span>
 
         <!-- Estrellita dibujada -->
-        <svg class="doodle-sketch" style="right:-52px;top:64px;width:42px;height:42px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6">
+        <svg class="doodle-sketch" style="right:-46px;top:64px;width:38px;height:38px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/>
         </svg>
 
@@ -1216,7 +1244,7 @@
         <span class="tape-strip tape-tr"></span>
 
         <!-- Corazoncitos dibujados -->
-        <svg class="doodle-sketch" style="left:-48px;top:86px;width:36px;height:36px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+        <svg class="doodle-sketch" style="left:-44px;top:86px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/>
         </svg>
 
@@ -1399,22 +1427,22 @@ setInterval(updateCounter, 1000);
 // ============================================================================
 const CANCIONES = [
   {
-    titulo: 'Por Ti',
-    artista: '3AM',
-    archivo: 'cancion.mp3',
+    titulo: 'Buscarte Lejos',
+    artista: 'Duki',
+    archivo: 'cancion1.mp3',
     vinilo: 'vinilo.png',
     nota: '“Porque cada letra de esta canción describe exactamente lo que siento por ti.”'
   },
   {
-    titulo: 'A VOS',
-    artista: 'Milo J',
+    titulo: 'Por ti',
+    artista: '3AM',
     archivo: 'cancion2.mp3',
     vinilo: 'vinilo.png',
     nota: '“La escucho y automáticamente me acuerdo de tu sonrisa.”'
   },
   {
-    titulo: 'Nuestra Canción #3',
-    artista: 'Para ti',
+    titulo: 'A mi lado',
+    artista: 'Ramma',
     archivo: 'cancion3.mp3',
     vinilo: 'vinilo.png',
     nota: '“Para todos los viajes y tardes que nos faltan por vivir juntos.”'
@@ -1634,20 +1662,13 @@ function resizeGalaxy() {
 addEventListener('resize', resizeGalaxy);
 resizeGalaxy();
 
-const gPalette = [
-  [210, 22, 72],
-  [242, 84, 132],
-  [255, 219, 232],
-  [120, 165, 68]
-];
-
-const gParticles = Array.from({ length: 115 }, (_, i) => ({
+const gParticles = Array.from({ length: 58 }, () => ({
   x: Math.random() * gW,
   y: Math.random() * gH,
-  vx: (Math.random() - 0.5) * 0.25,
-  vy: -0.12 - Math.random() * 0.28,
-  r: 1.1 + Math.random() * 1.6,
-  col: gPalette[i % gPalette.length],
+  vx: (Math.random() - 0.5) * 0.14,
+  vy: (Math.random() - 0.5) * 0.14,
+  r: 0.9 + Math.random() * 1.25,
+  bright: Math.random() > 0.72,
   phase: Math.random() * Math.PI * 2
 }));
 
@@ -1681,23 +1702,25 @@ function animLoop() {
     sCtx.fill();
   }
 
-  gCtx.fillStyle = '#000';
-  gCtx.fillRect(0, 0, gW, gH);
+  gCtx.clearRect(0, 0, gW, gH);
   for (let i = 0; i < gParticles.length; i++) {
     const p = gParticles[i];
-    p.x += p.vx + Math.sin(gt + p.phase) * 0.15;
-    p.y += p.vy;
-    if (p.y < -10) { p.y = gH + 10; p.x = Math.random() * gW; }
-    if (p.x < -10) p.x = gW + 10;
-    if (p.x > gW + 10) p.x = -10;
+    p.x += p.vx + Math.sin(gt * 0.6 + p.phase) * 0.05;
+    p.y += p.vy + Math.cos(gt * 0.5 + p.phase) * 0.05;
+    if (p.y < -12) p.y = gH + 12;
+    if (p.y > gH + 12) p.y = -12;
+    if (p.x < -12) p.x = gW + 12;
+    if (p.x > gW + 12) p.x = -12;
 
     for (let j = i + 1; j < gParticles.length; j++) {
       const q = gParticles[j];
-      const dy = Math.abs(p.y - q.y);
-      const dx = Math.abs(p.x - q.x);
-      if (dy < 16 && dx < 160) {
-        gCtx.strokeStyle = `rgba(255, 235, 240, ${(1 - dx / 160) * 0.11})`;
-        gCtx.lineWidth = 0.7;
+      const dx = p.x - q.x;
+      const dy = p.y - q.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 135) {
+        const lineAlpha = (1 - dist / 135) * 0.16;
+        gCtx.strokeStyle = `rgba(255, 255, 255, ${lineAlpha})`;
+        gCtx.lineWidth = 0.65;
         gCtx.beginPath();
         gCtx.moveTo(p.x, p.y);
         gCtx.lineTo(q.x, q.y);
@@ -1705,8 +1728,14 @@ function animLoop() {
       }
     }
 
-    const alpha = 0.45 + 0.45 * Math.sin(gt * 1.8 + p.phase);
-    gCtx.fillStyle = `rgba(${p.col[0]}, ${p.col[1]}, ${p.col[2]}, ${alpha})`;
+    const alpha = (p.bright ? 0.48 : 0.24) + 0.22 * Math.sin(gt * 1.5 + p.phase);
+    if (p.bright) {
+      gCtx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.22})`;
+      gCtx.beginPath();
+      gCtx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
+      gCtx.fill();
+    }
+    gCtx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
     gCtx.beginPath();
     gCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
     gCtx.fill();
