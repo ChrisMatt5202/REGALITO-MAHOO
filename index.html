@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Regalito</title>
+<title>Acceso Privado · Nuestro Universo</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -23,179 +23,180 @@
     display: block;
     z-index: 0;
   }
-
-  /* Contenedor principal adaptable: columna en móvil, fila en computadora */
-  .overlay {
+  .lock-screen {
     position: fixed;
     inset: 0;
     z-index: 10;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    padding: clamp(18px, 4vh, 38px) 20px;
-    text-align: center;
-    background: radial-gradient(circle at center, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.74) 100%);
-    transition: opacity 0.55s ease, transform 0.55s ease;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, rgba(15, 8, 12, 0.25) 0%, rgba(0, 0, 0, 0.85) 100%);
+    transition: opacity 0.6s ease, transform 0.6s ease;
   }
-  .overlay.fade-out {
+  .lock-screen.unlocked {
     opacity: 0;
-    transform: scale(1.03);
+    transform: scale(1.04);
     pointer-events: none;
   }
-
-  .center-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    max-width: 540px;
+  .card {
+    width: 100%;
+    max-width: 390px;
+    background: rgba(18, 13, 17, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 185, 208, 0.26);
+    border-radius: 28px;
+    padding: 34px 26px 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 36px rgba(242, 84, 132, 0.14);
   }
-
-  /* Imágenes sin fondo: sin bordes, sin cajas, solo silueta con brillo suave */
-  .photo-card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    transition: transform 0.35s ease, filter 0.35s ease;
-  }
-  .photo-card img {
-    width: auto;
-    height: auto;
-    max-width: clamp(170px, 52vw, 250px);
-    max-height: 22vh;
-    object-fit: contain;
-    display: block;
-    filter: drop-shadow(0 10px 24px rgba(242, 84, 132, 0.25));
-  }
-  .photo-card:hover {
-    transform: scale(1.05);
-  }
-  .photo-card:hover img {
-    filter: drop-shadow(0 14px 30px rgba(242, 84, 132, 0.42));
-  }
-
-  /* En pantallas anchas (computadora / tablet horizontal), pasan a los lados */
-  @media (min-width: 820px) {
-    .overlay {
-      flex-direction: row;
-      justify-content: space-between;
-      padding: 40px clamp(36px, 6vw, 90px);
-    }
-    .photo-card img {
-      max-width: clamp(240px, 26vw, 380px);
-      max-height: 68vh;
-    }
-    .photo-left {
-      transform: rotate(-2.5deg);
-    }
-    .photo-right {
-      transform: rotate(2.5deg);
-    }
-    .photo-left:hover {
-      transform: rotate(-1deg) scale(1.05);
-    }
-    .photo-right:hover {
-      transform: rotate(1deg) scale(1.05);
-    }
-  }
-
   .tag {
-    font-size: 11px;
-    letter-spacing: 0.22em;
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: rgba(255, 190, 210, 0.65);
+    color: rgba(255, 190, 210, 0.7);
+    margin-bottom: 10px;
   }
   h1 {
-    margin: 0;
-    font-size: clamp(2rem, 5.5vw, 3.4rem);
+    margin: 0 0 8px;
+    font-size: 26px;
     font-weight: 300;
-    letter-spacing: 0.08em;
-    line-height: 1.15;
-    color: #fff;
-    text-shadow: 0 4px 28px rgba(242, 84, 132, 0.32);
-  }
-  .subtitle {
-    margin: 0;
-    font-size: 14px;
     letter-spacing: 0.06em;
-    color: rgba(255, 255, 255, 0.68);
+    color: #fff;
+    text-shadow: 0 4px 24px rgba(242, 84, 132, 0.35);
   }
-  .arrow {
-    margin-top: 2px;
-    color: rgba(255, 214, 227, 0.85);
-    animation: floatDown 1.7s ease-in-out infinite;
+  .hint {
+    margin: 0 0 22px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.65);
   }
-  @keyframes floatDown {
-    0%, 100% { transform: translateY(0); opacity: 0.55; }
-    50% { transform: translateY(7px); opacity: 1; }
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
-  .btn-enter {
+  input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 185, 208, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 16px;
+    letter-spacing: 0.18em;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  input::placeholder {
+    color: rgba(255, 255, 255, 0.32);
+    letter-spacing: 0.08em;
+    font-size: 13px;
+  }
+  input:focus {
+    border-color: rgba(242, 84, 132, 0.85);
+    box-shadow: 0 0 20px rgba(242, 84, 132, 0.25);
+  }
+  .btn {
     appearance: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 30px;
+    width: 100%;
+    padding: 14px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 185, 208, 0.42);
+    background: linear-gradient(135deg, rgba(210, 22, 72, 0.55), rgba(242, 84, 132, 0.35));
+    color: #fff;
     font-size: 13px;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #fff;
-    text-decoration: none;
-    background: rgba(20, 14, 18, 0.68);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 185, 208, 0.34);
-    border-radius: 999px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(235, 70, 120, 0.16);
     cursor: pointer;
-    transition: all 0.28s ease;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   }
-  .btn-enter:hover {
-    background: rgba(235, 70, 120, 0.22);
-    border-color: rgba(255, 210, 225, 0.65);
+  .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75), 0 0 32px rgba(242, 84, 132, 0.35);
+    background: linear-gradient(135deg, rgba(210, 22, 72, 0.78), rgba(242, 84, 132, 0.5));
+    box-shadow: 0 14px 32px rgba(242, 84, 132, 0.3);
   }
-  .btn-enter:active {
+  .btn:active {
     transform: translateY(0);
+  }
+  .error-msg {
+    min-height: 18px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #ff7aa2;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .error-msg.show {
+    opacity: 1;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+  .shake {
+    animation: shake 0.38s ease;
   }
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas>
 
-<main class="overlay" id="screen">
-  <!-- IMAGEN 1: Arriba en celular / Izquierda en computadora -->
-  <div class="photo-card photo-left">
-    <img src="foto1.png" alt="Foto 1">
-  </div>
+<main class="lock-screen" id="lockScreen">
+  <div class="card" id="card">
+    <span class="tag">Cápsula del Tiempo · 2 Años</span>
+    <h1>Nuestro Universo</h1>
+    <p class="hint">Ingresa nuestra clave secreta para abrir nuestros recuerdos<br><small style="opacity:.6">(Ej. nuestra fecha DDMMAA o tu apodo)</small></p>
 
-  <!-- TEXTO Y BOTÓN CENTRAL -->
-  <div class="center-box">
-    <span class="tag">MINI REGALITO DE TU NOVIECITO</span>
-    <h1>HOLAAA MI AMOOOOR</h1>
-    <p class="subtitle">Pulsa aquí para ver algo jiji</p>
-    <div class="arrow" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="12" y1="4" x2="12" y2="19"></line>
-        <polyline points="6 13 12 19 18 13"></polyline>
-      </svg>
-    </div>
-    <a href="lirio.html" class="btn-enter" id="goBtn">PULSAAA &#128073;&#128072;</a>
-  </div>
+    <form class="input-group" id="loginForm" autocomplete="off">
+      <input type="text" id="passInput" placeholder="Escribe el código aquí..." required>
+      <button type="submit" class="btn">Desbloquear ✨</button>
+    </form>
 
-  <!-- IMAGEN 2: Abajo en celular / Derecha en computadora -->
-  <div class="photo-card photo-right">
-    <img src="foto2.png" alt="Foto 2">
+    <div class="error-msg" id="errorMsg">Mmm ese no es, intenta de nuevo mi amor 🥺</div>
   </div>
 </main>
 
 <script>
+// ============================================================================
+// CONFIGURA AQUÍ TU CONTRASEÑA SECRETA (puedes poner varias opciones en minúscula)
+// ============================================================================
+const CLAVES_VALIDAS = ['060125', 'mi amor', 'princesa', '2025'];
+
+const form = document.getElementById('loginForm');
+const input = document.getElementById('passInput');
+const errorMsg = document.getElementById('errorMsg');
+const card = document.getElementById('card');
+const lockScreen = document.getElementById('lockScreen');
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const val = input.value.trim().toLowerCase();
+  if (CLAVES_VALIDAS.includes(val)) {
+    sessionStorage.setItem('universo_unlocked', '1');
+    lockScreen.classList.add('unlocked');
+    setTimeout(() => {
+      window.location.href = 'universo.html';
+    }, 520);
+  } else {
+    errorMsg.classList.add('show');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    input.value = '';
+    input.focus();
+  }
+});
+
+// ============================================================================
+// FONDO GALÁCTICO DE PARTÍCULAS Y LÍNEAS
+// ============================================================================
 const cv = document.getElementById('bg');
 const ctx = cv.getContext('2d');
 let W, H, DPR;
@@ -218,18 +219,15 @@ const palette = [
   [120, 165, 68]
 ];
 
-const particles = Array.from({ length: 110 }, (_, i) => {
-  const c = palette[i % palette.length];
-  return {
-    x: Math.random() * W,
-    y: Math.random() * H,
-    vx: (Math.random() - 0.5) * 0.25,
-    vy: -0.12 - Math.random() * 0.28,
-    r: 1.1 + Math.random() * 1.6,
-    col: c,
-    phase: Math.random() * Math.PI * 2
-  };
-});
+const particles = Array.from({ length: 120 }, (_, i) => ({
+  x: Math.random() * W,
+  y: Math.random() * H,
+  vx: (Math.random() - 0.5) * 0.25,
+  vy: -0.10 - Math.random() * 0.25,
+  r: 1.0 + Math.random() * 1.7,
+  col: palette[i % palette.length],
+  phase: Math.random() * Math.PI * 2
+}));
 
 let t = 0;
 function loop() {
@@ -268,13 +266,6 @@ function loop() {
   requestAnimationFrame(loop);
 }
 loop();
-
-document.getElementById('goBtn').addEventListener('click', function (e) {
-  e.preventDefault();
-  const href = this.getAttribute('href');
-  document.getElementById('screen').classList.add('fade-out');
-  setTimeout(() => { window.location.href = href; }, 420);
-});
 </script>
 </body>
 </html>
