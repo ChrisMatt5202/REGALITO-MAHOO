@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Contraseña</title>
+<title>FELIZ ANIVERSARIO!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
@@ -150,11 +150,126 @@
     user-select: text;
   }
   input::placeholder { color: rgba(255, 255, 255, 0.5); }
+  input[type="date"] {
+    color-scheme: dark;
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    cursor: pointer;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.85;
+  }
   input:focus {
     border-color: rgba(242, 100, 145, 0.9);
     background: rgba(255, 255, 255, 0.1);
     box-shadow: 0 0 22px rgba(242, 84, 132, 0.28);
   }
+  .date-pill {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    height: 56px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .date-pill:focus-within, .date-pill.open {
+    border-color: rgba(242, 100, 145, 0.9);
+    box-shadow: 0 0 22px rgba(242, 84, 132, 0.28);
+  }
+  .pill-key {
+    flex: 0 0 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pill-key svg { width: 20px; height: 20px; }
+  .date-pill .seg {
+    position: relative;
+    display: flex;
+    min-width: 0;
+  }
+  .date-pill .seg::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 26px;
+    transform: translateY(-50%);
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .seg-dd, .seg-mm { flex: 1 1 0; }
+  .seg-yy { flex: 1.3 1 0; }
+  .seg-cal { flex: 0 0 52px; }
+  .seg-btn, .cal-btn {
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .seg-btn.ph { color: rgba(255, 255, 255, 0.55); }
+  .seg-btn:hover, .cal-btn:hover { background: rgba(255, 255, 255, 0.07); }
+  .seg-btn:focus-visible, .cal-btn:focus-visible { outline: 2px solid #ffd3e2; outline-offset: -3px; border-radius: 999px; }
+  .cal-btn { display: flex; align-items: center; justify-content: center; border-radius: 0 999px 999px 0; }
+  .cal-btn svg { width: 22px; height: 22px; }
+  .date-pill .seg-cal input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .menu {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 100%;
+    width: max-content;
+    max-height: 224px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border-radius: 18px;
+    border: 1px solid rgba(240, 170, 195, 0.55);
+    background: rgba(30, 20, 27, 0.97);
+    box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(242, 84, 132, 0.14);
+    z-index: 30;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(242, 120, 160, 0.5) transparent;
+  }
+  .seg.open .menu { display: block; animation: menuUp 0.18s ease; }
+  @keyframes menuUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+  .menu li {
+    padding: 10px 18px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .menu li:hover { background: rgba(255, 255, 255, 0.1); }
+  .menu li.sel { background: linear-gradient(100deg, #9c1d48, #de3470); color: #fff; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .seg.open .menu { animation: none; } }
   .btn {
     appearance: none;
     width: 100%;
@@ -223,15 +338,36 @@
     </div>
     <span class="tag">Feliz aniversario</span>
     <h1>Para la mejor noviecita del mundo</h1>
-    <p class="hint">Pon la super clave secreta secretosa 🙀🙀<small>(Ej. nuestro aniversario o tus apodos kawaiis)</small></p>
+    <p class="hint">Pon la super clave secreta secretosa 🙀🙀<small>(Vale la fecha de nuestro aniversario y la fecha de cuando nos conocimos)</small></p>
 
     <form class="input-group" id="loginForm" autocomplete="off">
-      <div class="field">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#f6b8cd" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="7.5" cy="16.5" r="3.5"/>
-          <path d="M10 14 20 4M16 8l3 3M13.5 10.5l2.5 2.5"/>
-        </svg>
-        <input type="text" id="passInput" placeholder="Escribe el código aquí..." aria-label="Código secreto" required>
+      <div class="date-pill" id="datePill">
+        <span class="pill-key" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f6b8cd" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="7.5" cy="16.5" r="3.5"/>
+            <path d="M10 14 20 4M16 8l3 3M13.5 10.5l2.5 2.5"/>
+          </svg>
+        </span>
+        <div class="seg seg-dd" data-k="d">
+          <button type="button" class="seg-btn ph" aria-haspopup="listbox" aria-label="Día">DD</button>
+          <ul class="menu" role="listbox"></ul>
+        </div>
+        <div class="seg seg-mm" data-k="m">
+          <button type="button" class="seg-btn ph" aria-haspopup="listbox" aria-label="Mes">MM</button>
+          <ul class="menu" role="listbox"></ul>
+        </div>
+        <div class="seg seg-yy" data-k="y">
+          <button type="button" class="seg-btn ph" aria-haspopup="listbox" aria-label="Año">AAAA</button>
+          <ul class="menu" role="listbox"></ul>
+        </div>
+        <div class="seg seg-cal">
+          <button type="button" id="calToggle" class="cal-btn" aria-label="Abrir calendario">
+            <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+              <path d="M7 2.5a1 1 0 0 1 1 1V5h8V3.5a1 1 0 1 1 2 0V5h.5A2.5 2.5 0 0 1 21 7.5V9H3V7.5A2.5 2.5 0 0 1 5.5 5H6V3.5a1 1 0 0 1 1-1ZM3 10.5h18v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-8Z"/>
+            </svg>
+          </button>
+          <input type="date" id="passInput" min="2023-01-01" max="2027-12-31" aria-label="Código secreto" tabindex="-1">
+        </div>
       </div>
       <button type="submit" class="btn">Desbloquear</button>
     </form>
@@ -244,8 +380,7 @@
 // ============================================================================
 // CONFIGURA AQUÍ TU CONTRASEÑA SECRETA (puedes poner varias opciones en minúscula)
 // ============================================================================
-const CLAVES_VALIDAS = ['060125', 'mi amor', 'kawaii', '2025', 'mylov', '166', '1 de enero de 2025',
- 'cutie patootie', 'cutiepatootie', 'chinchulina'];
+const CLAVES_VALIDAS = ['2025-01-06', '2024-10-30'];
 
 
 // ============================================================================
@@ -264,9 +399,92 @@ const errorMsg = document.getElementById('errorMsg');
 const card = document.getElementById('card');
 const lockScreen = document.getElementById('lockScreen');
 
+// Selector de fecha: menús que se despliegan hacia arriba (DD / MM / AAAA) + calendario
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const ANIOS = [2023, 2024, 2025, 2026, 2027];
+const pill = document.getElementById('datePill');
+const calToggle = document.getElementById('calToggle');
+const fecha = { d: '', m: '', y: '' };
+const segs = {};
+pill.querySelectorAll('.seg[data-k]').forEach(el => {
+  segs[el.dataset.k] = { el, btn: el.querySelector('.seg-btn'), menu: el.querySelector('.menu') };
+});
+const pad2 = n => String(n).padStart(2, '0');
+const diasDelMes = () => new Date(+fecha.y || 2024, +fecha.m || 1, 0).getDate();
+
+function opciones(k) {
+  if (k === 'd') return Array.from({ length: diasDelMes() }, (_, i) => [pad2(i + 1), pad2(i + 1)]);
+  if (k === 'm') return MESES.map((n, i) => [pad2(i + 1), n]);
+  return ANIOS.map(a => [String(a), String(a)]);
+}
+function pintarBotones() {
+  const ph = { d: 'DD', m: 'MM', y: 'AAAA' };
+  for (const k in segs) {
+    segs[k].btn.textContent = fecha[k] || ph[k];
+    segs[k].btn.classList.toggle('ph', !fecha[k]);
+  }
+}
+function syncFecha() {
+  if (fecha.d && +fecha.d > diasDelMes()) fecha.d = '';
+  input.value = (fecha.d && fecha.m && fecha.y) ? `${fecha.y}-${fecha.m}-${fecha.d}` : '';
+  pintarBotones();
+}
+function cerrarMenus() {
+  for (const k in segs) segs[k].el.classList.remove('open');
+  pill.classList.remove('open');
+}
+function abrirMenu(k) {
+  const abierto = segs[k].el.classList.contains('open');
+  cerrarMenus();
+  if (abierto) return;
+  const { el, menu } = segs[k];
+  menu.innerHTML = '';
+  opciones(k).forEach(([val, txt]) => {
+    const li = document.createElement('li');
+    li.textContent = txt;
+    li.setAttribute('role', 'option');
+    if (fecha[k] === val) li.className = 'sel';
+    li.addEventListener('click', e => {
+      e.stopPropagation();
+      fecha[k] = val;
+      syncFecha();
+      cerrarMenus();
+    });
+    menu.appendChild(li);
+  });
+  el.classList.add('open');
+  pill.classList.add('open');
+  const sel = menu.querySelector('.sel');
+  if (sel) menu.scrollTop = sel.offsetTop - menu.clientHeight / 2 + sel.offsetHeight / 2;
+  else menu.scrollTop = 0;
+}
+for (const k in segs) {
+  segs[k].btn.addEventListener('click', e => { e.stopPropagation(); abrirMenu(k); });
+}
+document.addEventListener('click', e => { if (!pill.contains(e.target)) cerrarMenus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenus(); });
+
+function resetFecha() {
+  fecha.d = fecha.m = fecha.y = '';
+  cerrarMenus();
+  syncFecha();
+  segs.d.btn.focus();
+}
+calToggle.addEventListener('click', e => {
+  e.stopPropagation();
+  cerrarMenus();
+  try { input.showPicker(); } catch (_) { input.focus(); input.click(); }
+});
+input.addEventListener('change', () => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+  if (!m) return;
+  fecha.y = m[1]; fecha.m = m[2]; fecha.d = m[3];
+  syncFecha();
+});
+
 form.addEventListener('submit', e => {
   e.preventDefault();
-  const val = input.value.trim().toLowerCase();
+  const val = input.value;
   if (CLAVES_VALIDAS.includes(val)) {
     try { sessionStorage.setItem('universo_unlocked', '1'); } catch (_) {}
     lockScreen.classList.add('unlocked');
@@ -276,8 +494,7 @@ form.addEventListener('submit', e => {
     card.classList.remove('shake');
     void card.offsetWidth;
     card.classList.add('shake');
-    input.value = '';
-    input.focus();
+    resetFecha();
   }
 });
 

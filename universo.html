@@ -415,27 +415,36 @@
   }
 
   .polaroid-caption {
-    margin-top: auto;
-    padding-top: 10px;
+    flex: 1;
+    margin: 0 -15px -20px;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
   }
   .polaroid-date {
     display: block;
-    font-size: 9.5px;
-    letter-spacing: 0.22em;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
     text-transform: uppercase;
-    color: #8c623e;
+    color: #6b5340;
     font-weight: 600;
-    margin-bottom: 2px;
+    line-height: 1;
+    margin-bottom: 6px;
   }
   .polaroid-title {
     display: block;
-    font-family: "Caveat", cursive;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.05;
-    color: #362213;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: #3a2416;
     letter-spacing: 0.01em;
+    text-wrap: balance;
   }
   .tap-hint {
     position: absolute;
@@ -1027,8 +1036,8 @@
      3. NUESTRA BANDA SONORA (TOCADISCOS DORADO + ONDAS SONORAS)
      ======================================================================== -->
 <section id="musica">
-  <span class="sec-tag">Melodías que son tuyas</span>
-  <h2 class="sec-title">Nuestra Banda Sonora</h2>
+  <span class="sec-tag">Donde siempre te encuentro</span>
+  <h2 class="sec-title">Canciones que te pertenecen</h2>
   <p class="sec-sub">Toca cualquiera de estas canciones para hacer girar el vinilo y leer por qué me recuerda a ti.</p>
 
   <div class="soundtrack-box">
@@ -1202,7 +1211,7 @@ const RECUERDOS = [
     nota: 'Los mejores minutos de todo el día eran cuando nos escapábamos a vernos en el recreo.'
   },
   {
-    titulo: 'Al salir de clases juntos',
+    titulo: 'Salir de clases juntos',
     img: 'recuerdo4.jpg',
     pin: '<span class="tape-strip tape-tr"></span><span class="brass-pin"></span>',
     doodle: '<svg class="doodle-sketch" style="left:-44px;top:86px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
@@ -1216,7 +1225,7 @@ const RECUERDOS = [
     nota: 'Las anécdotas de nuestras idas al río JAJAJAJ son patrimonio histórico nuestro.'
   },
   {
-    titulo: 'Nuestra primera date',
+    titulo: 'Nuestra primera "date"',
     img: 'recuerdo6.jpg',
     pin: '<span class="brass-pin"></span><span class="tape-strip tape-bl"></span>',
     doodle: '<svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
@@ -1237,14 +1246,14 @@ const RECUERDOS = [
     nota: 'Celebrar nuestro primer San Valentín juntos fue un sueño hecho realidad.'
   },
   {
-    titulo: 'Juntos en el grupo juvenil',
+    titulo: 'El grupo juvenil',
     img: 'recuerdo9.jpg',
     pin: '<span class="wood-clip"></span><span class="tape-strip tape-br"></span>',
     doodle: '<svg class="doodle-sketch" style="right:-48px;bottom:48px;width:44px;height:44px" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12 C18 35, 34 32, 28 20 C22 10, 14 28, 32 42 C44 50, 52 44, 54 38"/></svg>',
     nota: 'Compartir también esos momentos en el grupo juvenil hizo que nuestra conexión creciera aún más.'
   },
   {
-    titulo: 'Acompañándote en tus competencias',
+    titulo: 'Acompañarte en tus competencias',
     img: 'recuerdo10.jpg',
     pin: '<span class="brass-pin"></span><span class="tape-strip tape-bl"></span>',
     doodle: '<svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
@@ -1297,7 +1306,7 @@ RECUERDOS.forEach((rec, i) => {
           </div>
           <div class="polaroid-caption">
             <span class="polaroid-date">Recuerdo ${num}</span>
-            <span class="polaroid-title" style="${rec.titulo.length > 26 ? 'font-size:23px;' : ''}">${rec.titulo}</span>
+            <span class="polaroid-title" style="${rec.titulo.length > 26 ? 'font-size:22px;' : ''}">${rec.titulo}</span>
           </div>
         </div>
         <div class="polaroid-face polaroid-back">
