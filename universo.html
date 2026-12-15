@@ -177,31 +177,6 @@
       linear-gradient(180deg, #0c090d 0%, #160f14 50%, #0c090d 100%);
   }
 
-  /* Filigranas de esquinas en tono dorado/crema sutil */
-  .scrap-corner {
-    position: absolute;
-    width: 108px;
-    height: 108px;
-    color: rgba(235, 206, 168, 0.34);
-    pointer-events: none;
-    z-index: 1;
-  }
-  .sc-tl { top: 48px; left: 16px; }
-  .sc-tr { top: 48px; right: 16px; transform: scaleX(-1); }
-  .sc-bl { bottom: 48px; left: 16px; transform: scaleY(-1); }
-  .sc-br { bottom: 48px; right: 16px; transform: scale(-1, -1); }
-
-  /* Ilustraciones botánicas tenues sobre el fondo oscuro */
-  .botanical-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.22;
-  }
-
   .scrapbook-section .sec-tag {
     position: relative;
     z-index: 3;
@@ -298,10 +273,9 @@
     width: 100%;
   }
   @media (min-width: 760px) {
-    .tl-item:nth-of-type(1) { justify-content: flex-start; padding-left: 4%; }
-    .tl-item:nth-of-type(2) { justify-content: flex-end; padding-right: 4%; margin-top: -12px; }
-    .tl-item:nth-of-type(3) { justify-content: flex-start; padding-left: 6%; margin-top: -12px; }
-    .tl-item:nth-of-type(4) { justify-content: flex-end; padding-right: 5%; margin-top: -12px; }
+    .tl-item:nth-of-type(odd) { justify-content: flex-start; padding-left: 5%; }
+    .tl-item:nth-of-type(even) { justify-content: flex-end; padding-right: 5%; }
+    .tl-item:not(:first-of-type) { margin-top: -18px; }
   }
 
   /* Garabatos dibujados a mano en tono crema/dorado suave sobre el fondo oscuro */
@@ -1008,9 +982,9 @@
      ======================================================================== -->
 <section class="hero" id="inicio">
   <div class="hero-inner">
-    <span class="sec-tag">Nuestro Universo · Cápsula del Tiempo</span>
+    <span class="sec-tag">Nuestro 2do aniversario</span>
     <h1 class="sec-title">Cada segundo a tu lado</h1>
-    <p class="sec-sub">Desde el día en que empezó nuestra historia, el tiempo se mide en momentos contigo.</p>
+    <p class="sec-sub">Gracias por hacerme el mas feliz todos estos días, te amo con todo mi corazon 🤍.</p>
 
     <div class="timer-grid">
       <div class="time-box">
@@ -1031,7 +1005,7 @@
       </div>
     </div>
 
-    <a href="#recuerdos" class="btn-pill">Explorar nuestros 2 años ↓</a>
+    <a href="#recuerdos" class="btn-pill">Mira lo que armé para ti ↓</a>
   </div>
 </section>
 
@@ -1039,234 +1013,14 @@
      2. LÍNEA DE TIEMPO SCRAPBOOK NOCTURNO CON POLAROIDS Y TIPOGRAFÍA CURSIVA
      ======================================================================== -->
 <section class="scrapbook-section" id="recuerdos">
-  <!-- Filigranas decorativas en las 4 esquinas -->
-  <svg class="scrap-corner sc-tl" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
-    <path d="M8 112 V26 Q8 8 26 8 H112"/>
-    <path d="M16 96 V34 Q16 16 34 16 H96" stroke-dasharray="3 3"/>
-    <path d="M22 65 C22 38, 38 22, 65 22 C46 28, 34 40, 28 60 Z" fill="currentColor" opacity="0.25"/>
-    <circle cx="28" cy="28" r="4" fill="currentColor"/>
-    <path d="M40 16 Q52 28 42 38 Q30 30 40 16 Z"/>
-    <path d="M16 40 Q28 52 38 42 Q30 30 16 40 Z"/>
-  </svg>
-  <svg class="scrap-corner sc-tr" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
-    <path d="M8 112 V26 Q8 8 26 8 H112"/>
-    <path d="M16 96 V34 Q16 16 34 16 H96" stroke-dasharray="3 3"/>
-    <path d="M22 65 C22 38, 38 22, 65 22 C46 28, 34 40, 28 60 Z" fill="currentColor" opacity="0.25"/>
-    <circle cx="28" cy="28" r="4" fill="currentColor"/>
-    <path d="M40 16 Q52 28 42 38 Q30 30 40 16 Z"/>
-    <path d="M16 40 Q28 52 38 42 Q30 30 16 40 Z"/>
-  </svg>
-  <svg class="scrap-corner sc-bl" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
-    <path d="M8 112 V26 Q8 8 26 8 H112"/>
-    <path d="M16 96 V34 Q16 16 34 16 H96" stroke-dasharray="3 3"/>
-    <path d="M22 65 C22 38, 38 22, 65 22 C46 28, 34 40, 28 60 Z" fill="currentColor" opacity="0.25"/>
-    <circle cx="28" cy="28" r="4" fill="currentColor"/>
-  </svg>
-  <svg class="scrap-corner sc-br" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
-    <path d="M8 112 V26 Q8 8 26 8 H112"/>
-    <path d="M16 96 V34 Q16 16 34 16 H96" stroke-dasharray="3 3"/>
-    <path d="M22 65 C22 38, 38 22, 65 22 C46 28, 34 40, 28 60 Z" fill="currentColor" opacity="0.25"/>
-    <circle cx="28" cy="28" r="4" fill="currentColor"/>
-  </svg>
-
-  <!-- Flores prensadas y estampilla vintage de fondo -->
-  <svg class="botanical-bg" viewBox="0 0 900 1400" preserveAspectRatio="none" fill="none" stroke="#e6c89e" stroke-width="1.4">
-    <!-- Flor superior izquierda -->
-    <g transform="translate(85, 290) rotate(-14)">
-      <path d="M0 130 Q-8 65 4 0"/>
-      <circle cx="4" cy="0" r="9" fill="#d4b48c"/>
-      <ellipse cx="4" cy="-22" rx="7" ry="13"/>
-      <ellipse cx="4" cy="22" rx="7" ry="13"/>
-      <ellipse cx="-18" cy="0" rx="13" ry="7"/>
-      <ellipse cx="26" cy="0" rx="13" ry="7"/>
-      <path d="M1 65 Q-24 52 -32 66 Q-18 76 1 65 Z" fill="rgba(230,200,158,0.16)"/>
-      <path d="M2 88 Q26 76 34 90 Q20 100 2 88 Z" fill="rgba(230,200,158,0.16)"/>
-    </g>
-    <!-- Estampilla inferior izquierda -->
-    <g transform="translate(150, 1275) rotate(-6)">
-      <rect x="0" y="0" width="84" height="68" rx="4" stroke-dasharray="4 3" fill="rgba(255,248,236,0.08)"/>
-      <rect x="8" y="8" width="68" height="52" stroke-width="1"/>
-      <path d="M16 46 L34 26 L48 40 L60 30 L70 46 Z" fill="rgba(230,200,158,0.2)"/>
-      <circle cx="26" cy="20" r="4" fill="rgba(230,200,158,0.3)"/>
-    </g>
-    <!-- Ramita inferior izquierda -->
-    <g transform="translate(95, 1180) rotate(-18)">
-      <path d="M0 150 Q12 75 0 0"/>
-      <circle cx="0" cy="0" r="10" fill="#cfa97e"/>
-      <ellipse cx="-16" cy="-10" rx="11" ry="6" transform="rotate(-30 -16 -10)"/>
-      <ellipse cx="16" cy="-10" rx="11" ry="6" transform="rotate(30 16 -10)"/>
-      <ellipse cx="-14" cy="14" rx="11" ry="6" transform="rotate(25 -14 14)"/>
-      <ellipse cx="14" cy="14" rx="11" ry="6" transform="rotate(-25 14 14)"/>
-    </g>
-  </svg>
-
   <span class="sec-tag">Año 1 y Año 2</span>
   <h2 class="sec-title">Nuestros Recuerdos</h2>
   <p class="sec-sub">Toca cada Polaroid para darle la vuelta y leer lo que guardé de ese día.</p>
 
-  <div class="timeline">
-    <!-- Cuerda de yute con luces cálidas conectando las Polaroids en escritorio -->
-    <svg class="twine-svg" viewBox="0 0 820 1320" preserveAspectRatio="none" fill="none">
-      <defs>
-        <radialGradient id="warmBulb" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fffbe6"/>
-          <stop offset="45%" stop-color="#ffd97d"/>
-          <stop offset="100%" stop-color="rgba(255, 200, 90, 0)"/>
-        </radialGradient>
-      </defs>
-
-      <!-- Tramo 1: Polaroid 1 -> Polaroid 2 -->
-      <path d="M 275 145 Q 460 325 745 305" stroke="#a67c52" stroke-width="4" stroke-linecap="round"/>
-      <path d="M 275 145 Q 460 325 745 305" stroke="#dfb98a" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <path d="M 745 305 C 765 282, 795 292, 760 310 C 795 322, 775 344, 745 305" stroke="#a67c52" stroke-width="3"/>
-
-      <!-- Tramo 2: Polaroid 2 -> Polaroid 3 -->
-      <path d="M 555 460 Q 355 620 95 615" stroke="#a67c52" stroke-width="4" stroke-linecap="round"/>
-      <path d="M 555 460 Q 355 620 95 615" stroke="#dfb98a" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <path d="M 95 615 C 72 590, 44 602, 78 620 C 44 634, 66 654, 95 615" stroke="#a67c52" stroke-width="3"/>
-
-      <!-- Tramo 3: Polaroid 3 -> Polaroid 4 -->
-      <path d="M 320 770 Q 490 955 755 945" stroke="#a67c52" stroke-width="4" stroke-linecap="round"/>
-      <path d="M 320 770 Q 490 955 755 945" stroke="#dfb98a" stroke-width="1.5" stroke-dasharray="5 4"/>
-
-      <!-- Bombillitas cálidas sobre la cuerda -->
-      <circle class="fairy-bulb" cx="355" cy="212" r="13" fill="url(#warmBulb)"/>
-      <circle class="fairy-bulb" cx="465" cy="272" r="15" fill="url(#warmBulb)"/>
-      <circle class="fairy-bulb" cx="585" cy="306" r="13" fill="url(#warmBulb)"/>
-
-      <circle class="fairy-bulb" cx="465" cy="522" r="14" fill="url(#warmBulb)"/>
-      <circle class="fairy-bulb" cx="335" cy="586" r="15" fill="url(#warmBulb)"/>
-      <circle class="fairy-bulb" cx="205" cy="614" r="13" fill="url(#warmBulb)"/>
-
-      <circle class="fairy-bulb" cx="410" cy="842" r="14" fill="url(#warmBulb)"/>
-      <circle class="fairy-bulb" cx="530" cy="910" r="15" fill="url(#warmBulb)"/>
-      <circle class="fairy-bulb" cx="655" cy="942" r="13" fill="url(#warmBulb)"/>
-    </svg>
-
-    <!-- Polaroid 1 -->
-    <div class="tl-item">
-      <div class="polaroid-scene" onclick="this.classList.toggle('flipped')">
-        <span class="tape-strip tape-tl"></span>
-        <span class="brass-pin"></span>
-        <span class="tape-strip tape-br"></span>
-
-        <!-- Garabato espiral y estrellitas -->
-        <svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/>
-        </svg>
-        <svg class="doodle-sketch" style="right:-48px;bottom:48px;width:44px;height:44px" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M8 12 C18 35, 34 32, 28 20 C22 10, 14 28, 32 42 C44 50, 52 44, 54 38"/>
-        </svg>
-
-        <div class="polaroid-card">
-          <div class="polaroid-face polaroid-front">
-            <div class="polaroid-photo">
-              <img src="recuerdo1.jpg" alt="El primer mes" onerror="this.style.opacity=0">
-              <span class="tap-hint">Toca para girar ↻</span>
-            </div>
-            <div class="polaroid-caption">
-              <span class="polaroid-date">Etapa 01</span>
-              <span class="polaroid-title">El Primer Mes</span>
-            </div>
-          </div>
-          <div class="polaroid-face polaroid-back">
-            <h3>El Primer Mes ✨</h3>
-            <p>Aquí empezó todo. Todavía me acuerdo de los nervios y de cómo desde el primer día supe que contigo todo se sentía distinto y especial.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Polaroid 2 -->
-    <div class="tl-item">
-      <div class="polaroid-scene" onclick="this.classList.toggle('flipped')">
-        <span class="wood-clip"></span>
-        <span class="tape-strip tape-bl"></span>
-
-        <!-- Corazoncito dibujado a mano -->
-        <svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/>
-        </svg>
-
-        <div class="polaroid-card">
-          <div class="polaroid-face polaroid-front">
-            <div class="polaroid-photo">
-              <img src="recuerdo2.jpg" alt="Nuestra salida especial" onerror="this.style.opacity=0">
-              <span class="tap-hint">Toca para girar ↻</span>
-            </div>
-            <div class="polaroid-caption">
-              <span class="polaroid-date">Etapa 02</span>
-              <span class="polaroid-title">Nuestra Salida Especial</span>
-            </div>
-          </div>
-          <div class="polaroid-face polaroid-back">
-            <h3>Nuestra Salida Especial 🌙</h3>
-            <p>Uno de mis días favoritos. No importaba el lugar ni la hora, solo reírnos juntos y sentir que el mundo se detenía un ratito.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Polaroid 3 -->
-    <div class="tl-item">
-      <div class="polaroid-scene" onclick="this.classList.toggle('flipped')">
-        <span class="wood-clip"></span>
-        <span class="tape-strip tape-br"></span>
-
-        <!-- Estrellita dibujada -->
-        <svg class="doodle-sketch" style="right:-46px;top:64px;width:38px;height:38px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/>
-        </svg>
-
-        <div class="polaroid-card">
-          <div class="polaroid-face polaroid-front">
-            <div class="polaroid-photo">
-              <img src="recuerdo3.jpg" alt="Primer Aniversario" onerror="this.style.opacity=0">
-              <span class="tap-hint">Toca para girar ↻</span>
-            </div>
-            <div class="polaroid-caption">
-              <span class="polaroid-date">Etapa 03</span>
-              <span class="polaroid-title">Primer Aniversario</span>
-            </div>
-          </div>
-          <div class="polaroid-face polaroid-back">
-            <h3>365 Días Contigo 🥂</h3>
-            <p>Cumplir nuestro primer año me confirmó que elegirte fue la mejor decisión de mi vida. Gracias por cada abrazo y cada aventura.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Polaroid 4 -->
-    <div class="tl-item">
-      <div class="polaroid-scene" onclick="this.classList.toggle('flipped')">
-        <span class="wood-clip"></span>
-        <span class="tape-strip tape-tr"></span>
-
-        <!-- Corazoncitos dibujados -->
-        <svg class="doodle-sketch" style="left:-44px;top:86px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/>
-        </svg>
-
-        <div class="polaroid-card">
-          <div class="polaroid-face polaroid-front">
-            <div class="polaroid-photo">
-              <img src="recuerdo4.jpg" alt="Hoy y Siempre" onerror="this.style.opacity=0">
-              <span class="tap-hint">Toca para girar ↻</span>
-            </div>
-            <div class="polaroid-caption">
-              <span class="polaroid-date">Etapa 04</span>
-              <span class="polaroid-title">Hoy · 2 Años Juntos</span>
-            </div>
-          </div>
-          <div class="polaroid-face polaroid-back">
-            <h3>Hoy y Siempre ❤️</h3>
-            <p>Dos años después te sigo mirando con la misma ilusión, pero queriéndote mil veces más. Y esto apenas comienza.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="timeline" id="timelineContainer">
+    <!-- Cuerda de yute con luces cálidas generada dinámicamente para las 14 Polaroids -->
+    <svg class="twine-svg" id="twineSvg" fill="none"></svg>
+  </div>  </div>
 </section>
 
 <!-- ========================================================================
@@ -1375,9 +1129,9 @@
     </div>
 
     <div class="galactic-center">
-      <span class="sec-tag">MINI REGALITO DE TU NOVIECITO</span>
-      <h2>HOLAAA MI AMOOOOR</h2>
-      <p class="sec-sub" style="margin-bottom: 4px;">Llegaste al final de nuestra cápsula... pero aún falta tu flor eterna jiji</p>
+      <span class="sec-tag">y por último... ÑEJEJEJ</span>
+      <h2>UN REGALITO EXTRAAA</h2>
+      <p class="sec-sub" style="margin-bottom: 4px;">Te hice tu flor favorita jiji</p>
       <div class="arrow-down" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <line x1="12" y1="4" x2="12" y2="19"></line>
@@ -1404,7 +1158,7 @@ if (!sessionStorage.getItem('universo_unlocked')) {
 // ============================================================================
 // 1. CONTADOR EN VIVO (Ajusta aquí la fecha exacta en que empezaron)
 // ============================================================================
-const FECHA_INICIO = new Date('2024-12-13T00:00:00');
+const FECHA_INICIO = new Date('2025-01-06T14:00:00');
 
 function updateCounter() {
   const now = new Date();
@@ -1421,6 +1175,191 @@ function updateCounter() {
 }
 updateCounter();
 setInterval(updateCounter, 1000);
+
+// ============================================================================
+// 2. LÍNEA DE TIEMPO SCRAPBOOK (14 POLAROIDS + CUERDA DE LUZ DINÁMICA)
+// ============================================================================
+const RECUERDOS = [
+  {
+    titulo: 'Nuestra primera foto',
+    img: 'recuerdo1.jpg',
+    pin: '<span class="tape-strip tape-tl"></span><span class="brass-pin"></span><span class="tape-strip tape-br"></span>',
+    doodle: '<svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
+    nota: 'Aquí empezó nuestra historia en fotos. Cada vez que la veo me acuerdo de lo bonito que fue empezar contigo.'
+  },
+  {
+    titulo: 'Nuestra primera vez en el parque jakakaja',
+    img: 'recuerdo2.jpg',
+    pin: '<span class="wood-clip"></span><span class="tape-strip tape-bl"></span>',
+    doodle: '<svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
+    nota: 'Qué risa ese día en el parque jakakaja, imposible olvidarlo. Contigo hasta lo más simple se vuelve épico.'
+  },
+  {
+    titulo: 'Nuestros recreos juntos',
+    img: 'recuerdo3.jpg',
+    pin: '<span class="wood-clip"></span><span class="tape-strip tape-br"></span>',
+    doodle: '<svg class="doodle-sketch" style="right:-48px;bottom:48px;width:44px;height:44px" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12 C18 35, 34 32, 28 20 C22 10, 14 28, 32 42 C44 50, 52 44, 54 38"/></svg>',
+    nota: 'Los mejores minutos de todo el día eran cuando nos escapábamos a vernos en el recreo.'
+  },
+  {
+    titulo: 'Al salir de clases juntos',
+    img: 'recuerdo4.jpg',
+    pin: '<span class="tape-strip tape-tr"></span><span class="brass-pin"></span>',
+    doodle: '<svg class="doodle-sketch" style="left:-44px;top:86px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
+    nota: 'Caminar juntos al salir de clases hacía que cualquier día cansado valiera totalmente la pena.'
+  },
+  {
+    titulo: 'Nuestras idas al río JAJAJAJ',
+    img: 'recuerdo5.jpg',
+    pin: '<span class="wood-clip"></span><span class="tape-strip tape-tl"></span>',
+    doodle: '<svg class="doodle-sketch" style="right:-46px;top:64px;width:38px;height:38px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
+    nota: 'Las anécdotas de nuestras idas al río JAJAJAJ son patrimonio histórico nuestro.'
+  },
+  {
+    titulo: 'Nuestra primera date',
+    img: 'recuerdo6.jpg',
+    pin: '<span class="brass-pin"></span><span class="tape-strip tape-bl"></span>',
+    doodle: '<svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
+    nota: 'Los nervios de nuestra primera cita oficial y lo perfecto que salió todo cuando estuvimos juntos.'
+  },
+  {
+    titulo: 'Nuestro primer mes',
+    img: 'recuerdo7.jpg',
+    pin: '<span class="wood-clip"></span><span class="tape-strip tape-br"></span>',
+    doodle: '<svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
+    nota: 'El primero de muchos meses. Desde ahí supe que contigo quería contar todos los días.'
+  },
+  {
+    titulo: 'Nuestro primer 14 de febrero',
+    img: 'recuerdo8.jpg',
+    pin: '<span class="tape-strip tape-tr"></span><span class="tape-strip tape-bl"></span>',
+    doodle: '<svg class="doodle-sketch" style="left:-44px;top:86px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
+    nota: 'Celebrar nuestro primer San Valentín juntos fue un sueño hecho realidad.'
+  },
+  {
+    titulo: 'Juntos en el grupo juvenil',
+    img: 'recuerdo9.jpg',
+    pin: '<span class="wood-clip"></span><span class="tape-strip tape-br"></span>',
+    doodle: '<svg class="doodle-sketch" style="right:-48px;bottom:48px;width:44px;height:44px" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12 C18 35, 34 32, 28 20 C22 10, 14 28, 32 42 C44 50, 52 44, 54 38"/></svg>',
+    nota: 'Compartir también esos momentos en el grupo juvenil hizo que nuestra conexión creciera aún más.'
+  },
+  {
+    titulo: 'Acompañándote en tus competencias',
+    img: 'recuerdo10.jpg',
+    pin: '<span class="brass-pin"></span><span class="tape-strip tape-bl"></span>',
+    doodle: '<svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
+    nota: 'Siempre voy a ser tu fan número uno, apoyándote y sintiéndome súper orgulloso de ti.'
+  },
+  {
+    titulo: 'Nuestros jueguitos de Roblox',
+    img: 'recuerdo11.png',
+    pin: '<span class="wood-clip"></span><span class="tape-strip tape-tl"></span>',
+    doodle: '<svg class="doodle-sketch" style="right:-46px;top:64px;width:38px;height:38px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
+    nota: 'Aunque estuviéramos lejos, jugar Roblox juntos era nuestra forma favorita de pasar el rato y reírnos.'
+  },
+  {
+    titulo: 'Nuestros outfits compartidos',
+    img: 'recuerdo12.jpg',
+    pin: '<span class="tape-strip tape-tr"></span><span class="brass-pin"></span>',
+    doodle: '<svg class="doodle-sketch" style="left:-44px;top:86px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
+    nota: 'Combinar outfits contigo es de las cosas más lindas y divertidas que hacemos.'
+  },
+  {
+    titulo: 'Nuestras dates mejoradas',
+    img: 'recuerdo13.png',
+    pin: '<span class="wood-clip"></span><span class="tape-strip tape-br"></span>',
+    doodle: '<svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
+    nota: 'Cada salida nueva supera a la anterior, porque seguimos creciendo y disfrutando juntos.'
+  },
+  {
+    titulo: 'Mi graduación',
+    img: 'recuerdo14.jpg',
+    pin: '<span class="tape-strip tape-tl"></span><span class="brass-pin"></span><span class="tape-strip tape-br"></span>',
+    doodle: '<svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
+    nota: 'Tenerte a mi lado en un día tan importante como mi graduación hizo que el logro fuera el doble de feliz.'
+  }
+];
+
+const timelineEl = document.getElementById('timelineContainer');
+RECUERDOS.forEach((rec, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  const item = document.createElement('div');
+  item.className = 'tl-item';
+  item.innerHTML = `
+    <div class="polaroid-scene" onclick="this.classList.toggle('flipped')">
+      ${rec.pin}
+      ${rec.doodle}
+      <div class="polaroid-card">
+        <div class="polaroid-face polaroid-front">
+          <div class="polaroid-photo">
+            <img src="${rec.img}" alt="${rec.titulo}" onerror="this.style.opacity=0">
+            <span class="tap-hint">Toca para girar ↻</span>
+          </div>
+          <div class="polaroid-caption">
+            <span class="polaroid-date">Recuerdo ${num}</span>
+            <span class="polaroid-title" style="${rec.titulo.length > 26 ? 'font-size:23px;' : ''}">${rec.titulo}</span>
+          </div>
+        </div>
+        <div class="polaroid-face polaroid-back">
+          <h3>${rec.titulo}</h3>
+          <p>${rec.nota}</p>
+        </div>
+      </div>
+    </div>
+  `;
+  timelineEl.appendChild(item);
+});
+
+function buildTwine() {
+  const svg = document.getElementById('twineSvg');
+  if (!svg || window.innerWidth < 760) return;
+  const tlRect = timelineEl.getBoundingClientRect();
+  const scenes = timelineEl.querySelectorAll('.polaroid-scene');
+  if (!scenes.length) return;
+
+  const w = tlRect.width;
+  const h = tlRect.height;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+  const pts = Array.from(scenes).map(sc => {
+    const r = sc.getBoundingClientRect();
+    return {
+      x: r.left - tlRect.left + r.width / 2,
+      y: r.top - tlRect.top + 16
+    };
+  });
+
+  let markup = `
+    <defs>
+      <radialGradient id="warmBulb" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fffbe6"/>
+        <stop offset="45%" stop-color="#ffd97d"/>
+        <stop offset="100%" stop-color="rgba(255, 200, 90, 0)"/>
+      </radialGradient>
+    </defs>
+  `;
+
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i];
+    const b = pts[i + 1];
+    const cx = (a.x + b.x) / 2;
+    const cy = Math.max(a.y, b.y) - 35;
+    const d = `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
+    markup += `<path d="${d}" stroke="#a67c52" stroke-width="3.5" stroke-linecap="round"/>`;
+    markup += `<path d="${d}" stroke="#dfb98a" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+
+    [0.28, 0.5, 0.72].forEach((t, idx) => {
+      const bx = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * cx + t * t * b.x;
+      const by = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * cy + t * t * b.y;
+      const r = idx === 1 ? 15 : 13;
+      markup += `<circle class="fairy-bulb" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${r}" fill="url(#warmBulb)"/>`;
+    });
+  }
+
+  svg.innerHTML = markup;
+}
+window.addEventListener('resize', buildTwine);
+setTimeout(buildTwine, 120);
 
 // ============================================================================
 // 3. BANDA SONORA (TOCADISCOS + ONDAS SONORAS)

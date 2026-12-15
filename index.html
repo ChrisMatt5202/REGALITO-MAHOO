@@ -4,16 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Contraseña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0;
     height: 100%;
-    background: #000;
     overflow: hidden;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    user-select: none;
     color: #fff;
+    user-select: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background:
+      radial-gradient(ellipse 45% 55% at 95% 8%, rgba(150, 30, 70, 0.42), transparent 70%),
+      radial-gradient(ellipse 40% 50% at 4% 95%, rgba(150, 30, 70, 0.38), transparent 70%),
+      radial-gradient(ellipse 30% 40% at 85% 100%, rgba(110, 20, 55, 0.25), transparent 70%),
+      #0c070b;
   }
   canvas {
     position: fixed;
@@ -31,7 +38,6 @@
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: radial-gradient(circle at center, rgba(15, 8, 12, 0.25) 0%, rgba(0, 0, 0, 0.85) 100%);
     transition: opacity 0.6s ease, transform 0.6s ease;
   }
   .lock-screen.unlocked {
@@ -41,98 +47,149 @@
   }
   .card {
     width: 100%;
-    max-width: 390px;
-    background: rgba(18, 13, 17, 0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 185, 208, 0.26);
-    border-radius: 28px;
-    padding: 34px 26px 30px;
+    max-width: 456px;
+    padding: 34px 32px 32px;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 36px rgba(242, 84, 132, 0.14);
+    border-radius: 34px;
+    border: 1.5px solid rgba(240, 170, 195, 0.55);
+    background: linear-gradient(160deg, rgba(58, 46, 54, 0.62), rgba(26, 18, 24, 0.7));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.6),
+      0 0 50px rgba(242, 84, 132, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
+  .icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 6px;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(242, 120, 160, 0.45));
+  }
+  .avatar {
+    height: 96px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .avatar img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    filter: drop-shadow(0 4px 14px rgba(242, 84, 132, 0.35));
+  }
+  .avatar .fallback { display: none; margin: 0; width: 56px; height: 56px; }
+  .avatar.sin-foto img { display: none; }
+  .avatar.sin-foto .fallback { display: block; }
   .tag {
-    display: inline-block;
-    font-size: 10px;
-    letter-spacing: 0.24em;
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: rgba(255, 190, 210, 0.7);
-    margin-bottom: 10px;
+    color: rgba(245, 180, 205, 0.85);
+    margin-bottom: 14px;
   }
   h1 {
-    margin: 0 0 8px;
-    font-size: 26px;
-    font-weight: 300;
-    letter-spacing: 0.06em;
-    color: #fff;
-    text-shadow: 0 4px 24px rgba(242, 84, 132, 0.35);
+    margin: 0 0 18px;
+    font-family: "Lora", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(25px, 6.4vw, 31px);
+    line-height: 1.3;
+    color: #fff2f6;
+    text-shadow: 0 4px 24px rgba(242, 84, 132, 0.3);
   }
   .hint {
-    margin: 0 0 22px;
-    font-size: 13px;
+    margin: 0 0 24px;
+    font-size: 15px;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .hint small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.55);
   }
   .input-group {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
+  }
+  .field { position: relative; }
+  .field svg {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    opacity: 0.85;
   }
   input {
     width: 100%;
-    padding: 14px 18px;
+    height: 56px;
+    padding: 0 20px 0 52px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 185, 208, 0.3);
-    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 185, 208, 0.28);
+    background: rgba(255, 255, 255, 0.08);
     color: #fff;
-    font-size: 16px;
-    letter-spacing: 0.18em;
-    text-align: center;
+    font: inherit;
+    font-size: 17px;
+    text-align: left;
     outline: none;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    user-select: text;
   }
-  input::placeholder {
-    color: rgba(255, 255, 255, 0.32);
-    letter-spacing: 0.08em;
-    font-size: 13px;
-  }
+  input::placeholder { color: rgba(255, 255, 255, 0.5); }
   input:focus {
-    border-color: rgba(242, 84, 132, 0.85);
-    box-shadow: 0 0 20px rgba(242, 84, 132, 0.25);
+    border-color: rgba(242, 100, 145, 0.9);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 22px rgba(242, 84, 132, 0.28);
   }
   .btn {
     appearance: none;
     width: 100%;
-    padding: 14px 24px;
+    height: 56px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 185, 208, 0.42);
-    background: linear-gradient(135deg, rgba(210, 22, 72, 0.55), rgba(242, 84, 132, 0.35));
+    border: 1px solid rgba(255, 190, 212, 0.5);
+    background: linear-gradient(100deg, #9c1d48 0%, #c9275f 55%, #de3470 100%);
     color: #fff;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.17em;
     text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 10px 28px rgba(222, 52, 112, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
   .btn:hover {
     transform: translateY(-2px);
-    background: linear-gradient(135deg, rgba(210, 22, 72, 0.78), rgba(242, 84, 132, 0.5));
-    box-shadow: 0 14px 32px rgba(242, 84, 132, 0.3);
+    filter: brightness(1.1);
+    box-shadow: 0 14px 34px rgba(242, 84, 132, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   }
-  .btn:active {
-    transform: translateY(0);
-  }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible, input:focus-visible { outline: 2px solid #ffd3e2; outline-offset: 3px; }
   .error-msg {
-    min-height: 18px;
-    margin-top: 12px;
-    font-size: 12px;
-    color: #ff7aa2;
+    height: 0;
+    overflow: hidden;
+    font-size: 13px;
+    color: #ff8fb0;
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.25s ease, height 0.25s ease, margin 0.25s ease;
   }
   .error-msg.show {
+    height: 20px;
+    margin-top: 14px;
     opacity: 1;
   }
   @keyframes shake {
@@ -140,8 +197,10 @@
     20%, 60% { transform: translateX(-8px); }
     40%, 80% { transform: translateX(8px); }
   }
-  .shake {
-    animation: shake 0.38s ease;
+  .shake { animation: shake 0.38s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .shake { animation: none; }
+    .lock-screen, .btn { transition: none; }
   }
 </style>
 </head>
@@ -150,16 +209,34 @@
 
 <main class="lock-screen" id="lockScreen">
   <div class="card" id="card">
-    <span class="tag">Cápsula del Tiempo · 2 Años</span>
-    <h1>Nuestro Universo</h1>
-    <p class="hint">Ingresa nuestra clave secreta para abrir nuestros recuerdos<br><small style="opacity:.6">(Ej. nuestra fecha DDMMAA o tu apodo)</small></p>
+    <div class="avatar" id="avatar">
+      <img id="foto" src="foto.png" alt="Nuestra foto">
+      <svg class="icon fallback" viewBox="0 0 56 56" fill="none" stroke="#f6b8cd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M28 41C16 33 15 24 19.5 20.5c3.4-2.6 6.9-1.2 8.5 1.8 1.6-3 5.1-4.4 8.5-1.8C41 24 40 33 28 41Z"/>
+      <path d="M30 26.5c1.6-1.2 3.6-.6 4.4.9" stroke-width="1.3"/>
+      <path d="M45 8v7M41.5 11.5h7" stroke-width="1.3"/>
+      <path d="M10 33v5M7.5 35.5h5" stroke-width="1.3"/>
+      <path d="M13 12v3M11.5 13.5h3" stroke-width="1"/>
+      <circle cx="47" cy="25" r="0.9" fill="#f6b8cd"/>
+      <circle cx="8" cy="22" r="0.9" fill="#f6b8cd"/>
+    </svg>
+    </div>
+    <span class="tag">Feliz aniversario</span>
+    <h1>Para la mejor noviecita del mundo</h1>
+    <p class="hint">Pon la super clave secreta secretosa 🙀🙀<small>(Ej. nuestro aniversario o tus apodos kawaiis)</small></p>
 
     <form class="input-group" id="loginForm" autocomplete="off">
-      <input type="text" id="passInput" placeholder="Escribe el código aquí..." required>
-      <button type="submit" class="btn">Desbloquear ✨</button>
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f6b8cd" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="7.5" cy="16.5" r="3.5"/>
+          <path d="M10 14 20 4M16 8l3 3M13.5 10.5l2.5 2.5"/>
+        </svg>
+        <input type="text" id="passInput" placeholder="Escribe el código aquí..." aria-label="Código secreto" required>
+      </div>
+      <button type="submit" class="btn">Desbloquear</button>
     </form>
 
-    <div class="error-msg" id="errorMsg">Mmm ese no es, intenta de nuevo mi amor 🥺</div>
+    <div class="error-msg" id="errorMsg" role="alert">Mmm ese no es, intenta de nuevo kawaiichita 🥺</div>
   </div>
 </main>
 
@@ -167,7 +244,19 @@
 // ============================================================================
 // CONFIGURA AQUÍ TU CONTRASEÑA SECRETA (puedes poner varias opciones en minúscula)
 // ============================================================================
-const CLAVES_VALIDAS = ['060125', 'mi amor', 'princesa', '2025'];
+const CLAVES_VALIDAS = ['060125', 'mi amor', 'kawaii', '2025', 'mylov', '166', '1 de enero de 2025',
+ 'cutie patootie', 'cutiepatootie', 'chinchulina'];
+
+
+// ============================================================================
+// FOTO DE LA TARJETA: cambia 'foto.png' por el nombre de tu imagen
+// (déjala en la misma carpeta que este archivo). Si no existe, se ve el corazón.
+// ============================================================================
+const IMAGEN = 'corazon.png';
+const foto = document.getElementById('foto');
+const avatar = document.getElementById('avatar');
+foto.addEventListener('error', () => avatar.classList.add('sin-foto'));
+foto.src = IMAGEN;
 
 const form = document.getElementById('loginForm');
 const input = document.getElementById('passInput');
@@ -179,11 +268,9 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   const val = input.value.trim().toLowerCase();
   if (CLAVES_VALIDAS.includes(val)) {
-    sessionStorage.setItem('universo_unlocked', '1');
+    try { sessionStorage.setItem('universo_unlocked', '1'); } catch (_) {}
     lockScreen.classList.add('unlocked');
-    setTimeout(() => {
-      window.location.href = 'universo.html';
-    }, 520);
+    setTimeout(() => { window.location.href = 'universo.html'; }, 520);
   } else {
     errorMsg.classList.add('show');
     card.classList.remove('shake');
@@ -195,10 +282,11 @@ form.addEventListener('submit', e => {
 });
 
 // ============================================================================
-// FONDO GALÁCTICO DE PARTÍCULAS Y LÍNEAS
+// FONDO: corazones, puntos, bokeh y pétalos con líneas tipo constelación
 // ============================================================================
 const cv = document.getElementById('bg');
 const ctx = cv.getContext('2d');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W, H, DPR;
 
 function resize() {
@@ -212,60 +300,111 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 
-const palette = [
-  [210, 22, 72],
-  [242, 84, 132],
-  [255, 219, 232],
-  [120, 165, 68]
-];
+const PINK = [240, 80, 130], CREAM = [255, 220, 190], ROSE = [225, 70, 120], GREY = [200, 185, 195];
+const rnd = (a, b) => a + Math.random() * (b - a);
 
-const particles = Array.from({ length: 120 }, (_, i) => ({
-  x: Math.random() * W,
-  y: Math.random() * H,
-  vx: (Math.random() - 0.5) * 0.25,
-  vy: -0.10 - Math.random() * 0.25,
-  r: 1.0 + Math.random() * 1.7,
-  col: palette[i % palette.length],
-  phase: Math.random() * Math.PI * 2
-}));
+function makeParticle(kind) {
+  const base = {
+    kind,
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: rnd(-0.12, 0.12),
+    vy: -rnd(0.04, 0.2),
+    phase: Math.random() * Math.PI * 2
+  };
+  if (kind === 'heart') return { ...base, r: rnd(3, 5.5), col: Math.random() < 0.55 ? PINK : CREAM };
+  if (kind === 'dot')   return { ...base, r: rnd(1.4, 2.8), col: Math.random() < 0.5 ? CREAM : (Math.random() < 0.5 ? ROSE : GREY) };
+  if (kind === 'bokeh') return { ...base, r: rnd(9, 20), vx: rnd(-0.05, 0.05), vy: -rnd(0.02, 0.07), col: Math.random() < 0.5 ? GREY : ROSE };
+  return { ...base, r: rnd(5, 9), vx: rnd(-0.15, 0.15), vy: rnd(0.08, 0.22), rot: rnd(0, 6.28), vr: rnd(-0.008, 0.008), col: ROSE };
+}
+
+const particles = [];
+const count = Math.max(1, Math.round((W * H) / 1000000 * 10));
+for (let i = 0; i < Math.min(26, 14 + count); i++) particles.push(makeParticle('heart'));
+for (let i = 0; i < 46; i++) particles.push(makeParticle('dot'));
+for (let i = 0; i < 9; i++) particles.push(makeParticle('bokeh'));
+for (let i = 0; i < 4; i++) particles.push(makeParticle('petal'));
+
+function drawHeart(x, y, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y + s * 0.9);
+  ctx.bezierCurveTo(x - s * 1.5, y - s * 0.1, x - s * 0.7, y - s * 1.1, x, y - s * 0.35);
+  ctx.bezierCurveTo(x + s * 0.7, y - s * 1.1, x + s * 1.5, y - s * 0.1, x, y + s * 0.9);
+  ctx.fill();
+}
 
 let t = 0;
-function loop() {
+function frame() {
   t += 0.016;
-  ctx.fillStyle = '#000';
-  ctx.fillRect(0, 0, W, H);
+  ctx.clearRect(0, 0, W, H);
 
+  // líneas constelación
   for (let i = 0; i < particles.length; i++) {
     const p = particles[i];
-    p.x += p.vx + Math.sin(t + p.phase) * 0.15;
-    p.y += p.vy;
-    if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-    if (p.x < -10) p.x = W + 10;
-    if (p.x > W + 10) p.x = -10;
-
+    if (p.kind === 'bokeh' || p.kind === 'petal') continue;
     for (let j = i + 1; j < particles.length; j++) {
       const q = particles[j];
-      const dy = Math.abs(p.y - q.y);
-      const dx = Math.abs(p.x - q.x);
-      if (dy < 16 && dx < 160) {
-        ctx.strokeStyle = `rgba(255, 235, 240, ${(1 - dx / 160) * 0.11})`;
-        ctx.lineWidth = 0.7;
+      if (q.kind === 'bokeh' || q.kind === 'petal') continue;
+      const dx = Math.abs(p.x - q.x), dy = Math.abs(p.y - q.y);
+      if (dx < 170 && dy < 28) {
+        ctx.strokeStyle = `rgba(255, 215, 228, ${(1 - dx / 170) * 0.2})`;
+        ctx.lineWidth = 0.8;
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(q.x, q.y);
         ctx.stroke();
       }
     }
-
-    const alpha = 0.45 + 0.45 * Math.sin(t * 1.8 + p.phase);
-    ctx.fillStyle = `rgba(${p.col[0]}, ${p.col[1]}, ${p.col[2]}, ${alpha})`;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
   }
-  requestAnimationFrame(loop);
+
+  for (const p of particles) {
+    if (!reduceMotion) {
+      p.x += p.vx + Math.sin(t * 0.8 + p.phase) * 0.08;
+      p.y += p.vy;
+      if (p.rot !== undefined) p.rot += p.vr;
+    }
+    if (p.y < -30) { p.y = H + 30; p.x = Math.random() * W; }
+    if (p.y > H + 30) { p.y = -30; p.x = Math.random() * W; }
+    if (p.x < -30) p.x = W + 30;
+    if (p.x > W + 30) p.x = -30;
+
+    const [r, g, b] = p.col;
+    const tw = 0.5 + 0.5 * Math.sin(t * 1.6 + p.phase);
+
+    if (p.kind === 'bokeh') {
+      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      grad.addColorStop(0, `rgba(${r},${g},${b},${0.16 + tw * 0.06})`);
+      grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (p.kind === 'petal') {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = `rgba(${r},${g},${b},0.28)`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else if (p.kind === 'heart') {
+      ctx.save();
+      ctx.shadowColor = `rgba(${r},${g},${b},0.8)`;
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = `rgba(${r},${g},${b},${0.65 + tw * 0.35})`;
+      drawHeart(p.x, p.y, p.r);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = `rgba(${r},${g},${b},${0.45 + tw * 0.45})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  requestAnimationFrame(frame);
 }
-loop();
+frame();
 </script>
 </body>
 </html>
