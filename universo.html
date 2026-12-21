@@ -86,6 +86,12 @@
     background-position: center;
     background-repeat: no-repeat;
   }
+  .hero-gif {
+    display: block;
+    width: clamp(100px, 30vw, 150px); /* tamaño del gif */
+    height: auto;
+    margin-top: 28px;
+  }
   .hero-inner {
     width: 100%;
     max-width: 960px;
@@ -1039,6 +1045,18 @@
     0% { transform: translateY(0) scale(0.7); opacity: 1; }
     100% { transform: translateY(-130px) scale(1.35); opacity: 0; }
   }
+
+  /* ===== SECCIONES MÁS JUNTITAS (cambia estos números a tu gusto) ===== */
+  section { padding-top: 32px; padding-bottom: 32px; }
+  .scrapbook-section { padding-top: 36px; padding-bottom: 36px; }
+  #musica { padding-top: 36px; padding-bottom: 36px; }
+  #sorpresas { padding-top: 32px; padding-bottom: 24px; }
+  .film-section { padding-top: 16px; padding-bottom: 24px; }
+  .galactic-finale { padding-top: 32px; padding-bottom: 32px; min-height: 0; }
+  .galactic-content { min-height: 0; gap: 20px; }
+  .sec-sub { margin-bottom: 24px; }
+  .scrapbook-section .sec-sub { margin-bottom: 28px; }
+  #musica .sec-title { margin-bottom: 20px; }
 </style>
 </head>
 <body>
@@ -1072,7 +1090,10 @@
       </div>
     </div>
 
-    <a href="#recuerdos" class="btn-pill">Miraaaaaaa ↓</a>
+    <a href="#recuerdos" class="btn-pill">LOOK THIISS ↓</a>
+
+    <!-- GIF debajo del botón: cambia el nombre en src por el de tu gif -->
+    <img class="hero-gif" src="./img/otros/gatito.gif" alt="Gatito bailando" onerror="this.style.display='none'">
   </div>
 </section>
 
@@ -1156,9 +1177,7 @@
      ======================================================================== -->
 <section id="sorpresas">
   <span class="sec-tag">24 Meses · 24 Razones</span>
-  <h2 class="sec-title">Razones por las que te amoo</h2>
-  <p class="sec-sub">Presiona el botón para ver las razones por las que me encantas, me fascinas y TE AMODOROO.</p>
-
+  <h2 class="sec-title">Razones por las que te AMODOROOO</h2>
   <div class="reasons-card">
     <p class="reason-display" id="reasonText">Pulsa el botón de abajo para sacar una razón</p>
     <button class="btn-pill" id="reasonBtn">Ver una razón ❤️</button>
@@ -1171,22 +1190,16 @@
      (opcional) portada 9:16: ./img/otros/portada-pelicula.jpg
      ======================================================================== -->
 <section class="film-section" id="pelicula">
-  <span class="sec-tag">Estreno especial · 2 años de nosotros</span>
-  <h2 class="sec-title">Nuestra Película</h2>
-  <p class="sec-sub">Todos nuestros momentos juntos en un solo video 🎞️ Dale play y prepara el corazón 🤍.</p>
 
   <div class="film-reel" id="filmReel">
     <div class="film-main">
-      <video id="filmVideo" src="./video/nuestra-pelicula.mp4" poster="./img/otros/portada-pelicula.jpg" preload="metadata" playsinline></video>
-      <button class="film-play" id="filmPlay" type="button" aria-label="Reproducir nuestra película">
+      <video id="filmVideo" src="./video/nuestra-pelicula.mp4" poster="./img/otros/portada-pelicula.jpg" preload="metadata" muted loop playsinline disablepictureinpicture></video>
+      <button class="film-play hidden" id="filmPlay" type="button" aria-label="Reproducir nuestra película">
         <span class="film-play-circle">▶</span>
         <span class="film-play-label" id="filmPlayLabel">Ver nuestra película</span>
       </button>
     </div>
   </div>
-
-  <p class="film-credits">Protagonizada por nosotros dos 🎬</p>
-  <p class="film-error" id="filmError">Pon el video en <b>video/nuestra-pelicula.mp4</b>.</p>
 </section>
 
 <!-- ========================================================================
@@ -1324,7 +1337,7 @@ const RECUERDOS = [
   },
   {
     titulo: 'Nuestros jueguitos de Roblox',
-    img: './img/recuerdos/recuerdo12.png',
+    img: './img/recuerdos/recuerdo12.jpg',
     pin: '<span class="wood-clip"></span><span class="tape-strip tape-tl"></span>',
     doodle: '<svg class="doodle-sketch" style="right:-46px;top:64px;width:38px;height:38px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
     nota: 'Jugar roblotzito juntos es demasiado graciosoooo, siempre me haces reir y me encanta hacer llamada contigo, no se como le haces para ser tierna incluso dentro del juego JAJSKASJ'
@@ -1617,34 +1630,36 @@ const filmPlay = document.getElementById('filmPlay');
 const filmPlayLabel = document.getElementById('filmPlayLabel');
 const filmError = document.getElementById('filmError');
 
-filmPlay.addEventListener('click', () => {
-  filmVideo.play().catch(() => { filmError.style.display = 'block'; });
-});
+// El video va sin audio, así no interrumpe la música de los vinilos
+filmVideo.muted = true;
+let filmVisible = false;
 
-filmVideo.addEventListener('play', () => {
-  // Pausa la música del tocadiscos para que no se mezcle con el video
-  if (typeof pAudio !== 'undefined' && !pAudio.paused) {
-    pAudio.pause();
-    vinylDisc.classList.remove('spinning');
-    vinylStage.classList.remove('is-playing');
-    document.querySelectorAll('.track-row').forEach((r, i) => {
-      r.classList.remove('playing');
-      const ic = document.getElementById(`icon-${i}`);
-      if (ic) ic.textContent = '▶';
-    });
-  }
+function playFilm() {
+  filmVideo.play().catch(() => {
+    // Si el navegador bloquea el autoplay (ej. ahorro de batería), sale el botón
+    if (filmVisible && filmVideo.paused) filmPlay.classList.remove('hidden');
+  });
+}
+
+filmPlay.addEventListener('click', playFilm);
+filmVideo.addEventListener('playing', () => {
   filmPlay.classList.add('hidden');
-  filmVideo.controls = true;
   filmReel.classList.add('is-playing');
 });
 filmVideo.addEventListener('pause', () => filmReel.classList.remove('is-playing'));
-filmVideo.addEventListener('ended', () => {
-  filmReel.classList.remove('is-playing');
-  filmVideo.controls = false;
-  filmPlayLabel.textContent = 'Verla otra vez 💗';
-  filmPlay.classList.remove('hidden');
-});
-filmVideo.addEventListener('error', () => { filmError.style.display = 'block'; });
+filmVideo.addEventListener('error', () => { if (filmError) filmError.style.display = 'block'; });
+
+// Play automático al llegar al video con scroll; luego sigue en bucle sin pausarse
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => {
+    const entry = entries[entries.length - 1];
+    filmVisible = entry.intersectionRatio >= 0.35;
+    if (filmVisible) playFilm();
+  }, { threshold: [0, 0.35] }).observe(filmVideo);
+} else {
+  filmVisible = true;
+  playFilm();
+}
 
 // ============================================================================
 // 5. FONDO GALÁCTICO FINAL + TRANSICIÓN AL LIRIO
