@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Recuerditos</title>
+<title>FELIZ ANIVERSARIO! 💗</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html {
@@ -81,7 +81,7 @@
     padding: 40px 20px;
     background-image:
       linear-gradient(to bottom, rgba(5, 4, 7, 0.42) 0%, rgba(5, 4, 7, 0.62) 65%, #050407 100%),
-      url('fondo-contador.jpg');
+      url('./img/otros/fondo-contador.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -471,18 +471,19 @@
     padding: 26px 22px;
   }
   .polaroid-back h3 {
-    margin: 0 0 10px;
-    font-family: "Caveat", cursive;
-    font-size: 31px;
-    font-weight: 700;
+    margin: 0 0 14px;
+    font-family: "Special Elite", monospace;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.3;
     color: #6e3f20;
   }
   .polaroid-back p {
     margin: 0;
-    font-family: "Caveat", cursive;
-    font-size: 23px;
-    font-weight: 600;
-    line-height: 1.35;
+    font-family: "Special Elite", monospace;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.6;
     color: #3d2817;
   }
 
@@ -803,7 +804,7 @@
   }
 
   /* ==========================================================================
-     4. COFRE DE RAZONES + VALES RASPA Y GANA
+     4. COFRE DE RAZONES
      ========================================================================== */
   .reasons-card {
     background: rgba(20, 14, 18, 0.78);
@@ -827,46 +828,103 @@
     max-width: 560px;
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
-  .scratch-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
+  /* ==========================================================================
+     4B. NUESTRA PELÍCULA (VIDEO VERTICAL 9:16, SIN MARCO: el marco va en el video)
+     ========================================================================== */
+  .film-section {
+    max-width: 960px;
+    padding: 40px 20px 110px;
   }
-  .scratch-card {
+  .film-section .sec-tag { color: #d9be9c; }
+  .film-section .sec-title {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    color: #f4e6d2;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85), 0 0 24px rgba(217, 179, 130, 0.22);
+  }
+  /* El ancho se limita para que el video 9:16 nunca pase del alto de la pantalla.
+     Si lo quieres más grande o más chico, cambia el 440px. */
+  .film-reel {
     position: relative;
-    height: 150px;
-    border-radius: 20px;
+    width: min(100%, 440px, 56svh);
+    margin: 0 auto;
+  }
+  .film-main {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: transparent;
     overflow: hidden;
-    border: 1px solid rgba(255, 185, 208, 0.35);
-    background: linear-gradient(135deg, #24131c, #140c10);
+  }
+  .film-main video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* el video es 9:16, igual que el contenedor: llena todo sin recortar */
+    display: block;
+  }
+  .film-play {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 18px;
-    text-align: center;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
-  }
-  .scratch-prize-tag {
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #ff9ebb;
-    margin-bottom: 6px;
-  }
-  .scratch-prize-text {
-    font-size: 15px;
-    font-weight: 500;
-    color: #fff;
-    line-height: 1.4;
-  }
-  .scratch-canvas {
-    position: absolute;
-    inset: 0;
+    gap: 14px;
+    padding: 0 16px;
+    background: rgba(8, 4, 3, 0.45);
+    cursor: pointer;
+    border: 0;
     width: 100%;
-    height: 100%;
-    cursor: grab;
-    touch-action: none;
+    color: #f6ead6;
+    transition: opacity 0.35s ease;
+  }
+  .film-play.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .film-play-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 225, 190, 0.7);
+    background: rgba(18, 12, 10, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    padding-left: 5px;
+    box-shadow: 0 0 30px rgba(242, 110, 145, 0.3);
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+  .film-play:hover .film-play-circle {
+    transform: scale(1.08);
+    background: rgba(235, 70, 120, 0.28);
+  }
+  .film-play-label {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  }
+  .film-credits {
+    text-align: center;
+    margin-top: 26px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(244, 230, 210, 0.7);
+  }
+  .film-error {
+    display: none;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(255, 190, 210, 0.7);
   }
 
   /* ==========================================================================
@@ -1014,7 +1072,7 @@
       </div>
     </div>
 
-    <a href="#recuerdos" class="btn-pill">Mira lo que armé para ti ↓</a>
+    <a href="#recuerdos" class="btn-pill">Miraaaaaaa ↓</a>
   </div>
 </section>
 
@@ -1038,6 +1096,7 @@
 <section id="musica">
   <span class="sec-tag">Donde siempre te encuentro</span>
   <h2 class="sec-title">Canciones que te pertenecen</h2>
+  <h2 class="sec-title">👉👈</h2>
   <p class="sec-sub">Toca cualquiera de estas canciones para hacer girar el vinilo y leer por qué me recuerda a ti.</p>
 
   <div class="soundtrack-box">
@@ -1056,7 +1115,7 @@
         </svg>
 
         <div class="vinyl-disc" id="vinylDisc">
-          <img src="vinilo.png" alt="Vinilo" id="vinylImg">
+          <img src="./img/canciones/vinilo.png" alt="Vinilo" id="vinylImg">
         </div>
 
         <svg class="tonearm-svg" viewBox="0 0 90 190" fill="none" aria-hidden="true">
@@ -1093,7 +1152,7 @@
 </section>
 
 <!-- ========================================================================
-     4. COFRE DE RAZONES (SIN NUMERAR, AL AZAR) & VALES RASPA Y GANA
+     4. COFRE DE RAZONES (SIN NUMERAR, AL AZAR)
      ======================================================================== -->
 <section id="sorpresas">
   <span class="sec-tag">24 Meses · 24 Razones</span>
@@ -1104,26 +1163,30 @@
     <p class="reason-display" id="reasonText">Pulsa el botón de abajo para sacar una razón</p>
     <button class="btn-pill" id="reasonBtn">Ver una razón ❤️</button>
   </div>
+</section>
 
-  <div class="scratch-grid">
-    <div class="scratch-card">
-      <span class="scratch-prize-tag">Vale #1</span>
-      <div class="scratch-prize-text">🍽️ Vale por una cena en tu lugar favorito (yo invito todo)</div>
-      <canvas class="scratch-canvas" data-label="RASPA AQUÍ ✨"></canvas>
-    </div>
+<!-- ========================================================================
+     4B. NUESTRA PELÍCULA: video VERTICAL 9:16 sin marco (el marco ya va dentro del video)
+     Pon tu video en: ./video/nuestra-pelicula.mp4
+     (opcional) portada 9:16: ./img/otros/portada-pelicula.jpg
+     ======================================================================== -->
+<section class="film-section" id="pelicula">
+  <span class="sec-tag">Estreno especial · 2 años de nosotros</span>
+  <h2 class="sec-title">Nuestra Película</h2>
+  <p class="sec-sub">Todos nuestros momentos juntos en un solo video 🎞️ Dale play y prepara el corazón 🤍.</p>
 
-    <div class="scratch-card">
-      <span class="scratch-prize-tag">Vale #2</span>
-      <div class="scratch-prize-text">🎬 Vale por una tarde de películas elegidas 100% por ti</div>
-      <canvas class="scratch-canvas" data-label="RASPA AQUÍ ✨"></canvas>
-    </div>
-
-    <div class="scratch-card">
-      <span class="scratch-prize-tag">Vale #3</span>
-      <div class="scratch-prize-text">🌟 Vale por un deseo especial canjeable cuando tú quieras</div>
-      <canvas class="scratch-canvas" data-label="RASPA AQUÍ ✨"></canvas>
+  <div class="film-reel" id="filmReel">
+    <div class="film-main">
+      <video id="filmVideo" src="./video/nuestra-pelicula.mp4" poster="./img/otros/portada-pelicula.jpg" preload="metadata" playsinline></video>
+      <button class="film-play" id="filmPlay" type="button" aria-label="Reproducir nuestra película">
+        <span class="film-play-circle">▶</span>
+        <span class="film-play-label" id="filmPlayLabel">Ver nuestra película</span>
+      </button>
     </div>
   </div>
+
+  <p class="film-credits">Protagonizada por nosotros dos 🎬</p>
+  <p class="film-error" id="filmError">Pon el video en <b>video/nuestra-pelicula.mp4</b>.</p>
 </section>
 
 <!-- ========================================================================
@@ -1134,7 +1197,7 @@
 
   <div class="galactic-content">
     <div class="photo-float photo-left">
-      <img src="foto1.png" alt="Foto 1" onerror="this.style.display='none'">
+      <img src="./img/otros/foto1.png" alt="Foto 1" onerror="this.style.display='none'">
     </div>
 
     <div class="galactic-center">
@@ -1151,7 +1214,7 @@
     </div>
 
     <div class="photo-float photo-right">
-      <img src="foto2.png" alt="Foto 2" onerror="this.style.display='none'">
+      <img src="./img/otros/foto2.png" alt="Foto 2" onerror="this.style.display='none'">
     </div>
   </div>
 </section>
@@ -1190,103 +1253,117 @@ setInterval(updateCounter, 1000);
 // ============================================================================
 const RECUERDOS = [
   {
-    titulo: 'Nuestra primera foto',
-    img: 'recuerdo1.jpg',
+    titulo: 'La fiestita de 15',
+    img: './img/recuerdos/recuerdo1.jpg',
     pin: '<span class="tape-strip tape-tl"></span><span class="brass-pin"></span><span class="tape-strip tape-br"></span>',
     doodle: '<svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
-    nota: 'Aquí empezó nuestra historia en fotos. Cada vez que la veo me acuerdo de lo bonito que fue empezar contigo.'
+    nota: 'Aquí fue cuando me di cuenta de que estaba enamorado de verdad, nunca me imaginé ir a una fiesta por alguien, y esa vez fui porque me moria de ganas de pasar un ratito contigo'
+  },
+  {
+    titulo: 'Nuestra primera foto',
+    img: './img/recuerdos/recuerdo2.jpg',
+    pin: '<span class="tape-strip tape-tl"></span><span class="brass-pin"></span><span class="tape-strip tape-br"></span>',
+    doodle: '<svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
+    nota: 'Recuerdo que nunca fuí de tomarme fotos, pero contigo siempre tuve ganas de tener recuerditos, ahora cada vez que la veo me acuerdo de lo bonito que fue empezar contigo.'
   },
   {
     titulo: 'Nuestra primera vez en el parque jakakaja',
-    img: 'recuerdo2.jpg',
+    img: './img/recuerdos/recuerdo3.jpg',
     pin: '<span class="wood-clip"></span><span class="tape-strip tape-bl"></span>',
     doodle: '<svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
-    nota: 'Qué risa ese día en el parque jakakaja, imposible olvidarlo. Contigo hasta lo más simple se vuelve épico.'
+    nota: 'Aún recuerdo cuando me pediste que caiga al parque y me emocioné un montón, me moría de ganas de que me invites para estar un ratito juntos, también me acuerdo de los nervios y de lo lindo que se sentía hablar contigo, te juro que nunca había sentido algo tan bonito.'
   },
   {
     titulo: 'Nuestros recreos juntos',
-    img: 'recuerdo3.jpg',
+    img: './img/recuerdos/recuerdo4.jpg',
     pin: '<span class="wood-clip"></span><span class="tape-strip tape-br"></span>',
     doodle: '<svg class="doodle-sketch" style="right:-48px;bottom:48px;width:44px;height:44px" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12 C18 35, 34 32, 28 20 C22 10, 14 28, 32 42 C44 50, 52 44, 54 38"/></svg>',
-    nota: 'Los mejores minutos de todo el día eran cuando nos escapábamos a vernos en el recreo.'
+    nota: 'ESTOS DIAS ERAN TAN LINDOOSSS, me acuerdo cuando quedamos en vernos toditos los dias, yo tenia miedo de incomodarte pero al ver que no tenias problema con vernos siempre me puse muy contento y me enamoré AÚN MÁS 😭'
   },
   {
     titulo: 'Salir de clases juntos',
-    img: 'recuerdo4.jpg',
+    img: './img/recuerdos/recuerdo5.jpg',
     pin: '<span class="tape-strip tape-tr"></span><span class="brass-pin"></span>',
     doodle: '<svg class="doodle-sketch" style="left:-44px;top:86px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
-    nota: 'Caminar juntos al salir de clases hacía que cualquier día cansado valiera totalmente la pena.'
+    nota: 'Esto tambíen era muy bonito, sobretodo porque era una forma linda de regresar contento a mi casita 🤍'
   },
   {
     titulo: 'Nuestras idas al río JAJAJAJ',
-    img: 'recuerdo5.jpg',
+    img: './img/recuerdos/recuerdo6.jpg',
     pin: '<span class="wood-clip"></span><span class="tape-strip tape-tl"></span>',
     doodle: '<svg class="doodle-sketch" style="right:-46px;top:64px;width:38px;height:38px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
-    nota: 'Las anécdotas de nuestras idas al río JAJAJAJ son patrimonio histórico nuestro.'
+    nota: 'Aqui todo era muy bonito para poder pasar un rato más juntitos despues de clases, hasta que nos robaron y no volvimos ahí nunca más JAJAJ😭'
   },
   {
     titulo: 'Nuestra primera "date"',
-    img: 'recuerdo6.jpg',
+    img: './img/recuerdos/recuerdo7.jpg',
     pin: '<span class="brass-pin"></span><span class="tape-strip tape-bl"></span>',
     doodle: '<svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
-    nota: 'Los nervios de nuestra primera cita oficial y lo perfecto que salió todo cuando estuvimos juntos.'
+    nota: 'Fue lindo que nuestra primera date haya sido tan espontánea, la verdad yo creo que el hecho de que haya sido sin planearla hizo que sea mas bonita, aparte ese día me reí mucho y sentí muy romantico estar contigo jiji'
   },
   {
     titulo: 'Nuestro primer mes',
-    img: 'recuerdo7.jpg',
+    img: './img/recuerdos/recuerdo8.jpg',
     pin: '<span class="wood-clip"></span><span class="tape-strip tape-br"></span>',
     doodle: '<svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
-    nota: 'El primero de muchos meses. Desde ahí supe que contigo quería contar todos los días.'
+    nota: 'El primero de MUUUCHOS meses, Desde ahí supe que contigo si valía la pena absolutamente todo.'
   },
   {
     titulo: 'Nuestro primer 14 de febrero',
-    img: 'recuerdo8.jpg',
+    img: './img/recuerdos/recuerdo9.jpg',
     pin: '<span class="tape-strip tape-tr"></span><span class="tape-strip tape-bl"></span>',
     doodle: '<svg class="doodle-sketch" style="left:-44px;top:86px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
-    nota: 'Celebrar nuestro primer San Valentín juntos fue un sueño hecho realidad.'
-  },
-  {
-    titulo: 'El grupo juvenil',
-    img: 'recuerdo9.jpg',
-    pin: '<span class="wood-clip"></span><span class="tape-strip tape-br"></span>',
-    doodle: '<svg class="doodle-sketch" style="right:-48px;bottom:48px;width:44px;height:44px" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12 C18 35, 34 32, 28 20 C22 10, 14 28, 32 42 C44 50, 52 44, 54 38"/></svg>',
-    nota: 'Compartir también esos momentos en el grupo juvenil hizo que nuestra conexión creciera aún más.'
+    nota: 'Ese dia fue muuy muyyy lindo, la verdad se me llenó el corazon de felicidad al ver el libro de Congratulations, me sentí demasiado amadooo 🥺💗 tambien fue cuando por primera vez tuvimos nuestra super playlist de spotify'
   },
   {
     titulo: 'Acompañarte en tus competencias',
-    img: 'recuerdo10.jpg',
+    img: './img/recuerdos/recuerdo11.jpg',
     pin: '<span class="brass-pin"></span><span class="tape-strip tape-bl"></span>',
     doodle: '<svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
-    nota: 'Siempre voy a ser tu fan número uno, apoyándote y sintiéndome súper orgulloso de ti.'
+    nota: 'Siempre estuve y estaré muy orgulloso de ti, amaba ir a verte en tus competencias, todas las veces me sorprendias con lo hábil que eres, recuerda que soy tu más grande admirador mi kawaiichita 👉👈.'
   },
   {
     titulo: 'Nuestros jueguitos de Roblox',
-    img: 'recuerdo11.png',
+    img: './img/recuerdos/recuerdo12.png',
     pin: '<span class="wood-clip"></span><span class="tape-strip tape-tl"></span>',
     doodle: '<svg class="doodle-sketch" style="right:-46px;top:64px;width:38px;height:38px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
-    nota: 'Aunque estuviéramos lejos, jugar Roblox juntos era nuestra forma favorita de pasar el rato y reírnos.'
+    nota: 'Jugar roblotzito juntos es demasiado graciosoooo, siempre me haces reir y me encanta hacer llamada contigo, no se como le haces para ser tierna incluso dentro del juego JAJSKASJ'
+  },
+  {
+    titulo: 'SER TU CABALLEROO',
+    img: './img/recuerdos/recuerdo13.jpg',
+    pin: '<span class="tape-strip tape-tl"></span><span class="brass-pin"></span><span class="tape-strip tape-br"></span>',
+    doodle: '<svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
+    nota: 'Uff ufff mi amor sales bien guapa en esa foto ufffufffuffufff, bueno, volviendo al tema JAJKAKJ, los dias de ensayo y el dia del evento fueron super lindos, era super bonito estar junto a ti, eres la razón por la que hago muchas cosas 💗'
   },
   {
     titulo: 'Nuestros outfits compartidos',
-    img: 'recuerdo12.jpg',
+    img: './img/recuerdos/recuerdo14.jpg',
     pin: '<span class="tape-strip tape-tr"></span><span class="brass-pin"></span>',
     doodle: '<svg class="doodle-sketch" style="left:-44px;top:86px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
-    nota: 'Combinar outfits contigo es de las cosas más lindas y divertidas que hacemos.'
+    nota: 'Combinar outfits contigo es de las cosas más lindas que hacemos, ya es prácticamente una tradición para nuestra relación 🙈💗🙈'
   },
   {
     titulo: 'Nuestras dates mejoradas',
-    img: 'recuerdo13.png',
+    img: './img/recuerdos/recuerdo15.png',
     pin: '<span class="wood-clip"></span><span class="tape-strip tape-br"></span>',
     doodle: '<svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
-    nota: 'Cada salida nueva supera a la anterior, porque seguimos creciendo y disfrutando juntos.'
+    nota: 'Cada salida nueva supera a la anterior, el problema es que siempre nos cuesta pensar ideas para las siguientes saliditas JAJAJAJ🥺'
   },
   {
     titulo: 'Mi graduación',
-    img: 'recuerdo14.jpg',
+    img: './img/recuerdos/recuerdo16.jpg',
     pin: '<span class="tape-strip tape-tl"></span><span class="brass-pin"></span><span class="tape-strip tape-br"></span>',
     doodle: '<svg class="doodle-sketch" style="left:-44px;top:92px;width:34px;height:34px" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 33 C8 23, 5 14, 12 10 C16 8, 20 12, 20 15 C20 12, 24 8, 28 10 C35 14, 32 23, 20 33 Z"/></svg>',
-    nota: 'Tenerte a mi lado en un día tan importante como mi graduación hizo que el logro fuera el doble de feliz.'
-  }
+    nota: 'Tenerte a mi lado en un día tan importante como mi graduación hizo que el momento mejorara aún más, me acuerdo que me estaba poniendo emo sad pensando que no ibas a poder ir, hasta que te dieron permiso a ultimo momento y me alegré demasiadooo 😸.'
+  },
+  {
+    titulo: 'Salidita a ver Doomsday',
+    img: './img/recuerdos/recuerdo17.jpg',
+    pin: '<span class="tape-strip tape-tl"></span><span class="brass-pin"></span><span class="tape-strip tape-br"></span>',
+    doodle: '<svg class="doodle-sketch" style="right:-46px;top:36px;width:40px;height:40px" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 6 L28 21 L43 24 L28 27 L25 42 L22 27 L7 24 L22 21 Z"/></svg>',
+    nota: 'Nuestra última salidita, fue bonito que me hayas acompañado a ver una peli de una saga que me gusta mucho, siento que no la hubiera pasado igual de bien si no iba contigo, TU SIEMPRE MEJORAS TODO MI AMOOORRR 💗👉👈'
+  },
 ];
 
 const timelineEl = document.getElementById('timelineContainer');
@@ -1378,21 +1455,21 @@ const CANCIONES = [
     titulo: 'Buscarte Lejos',
     artista: 'Duki, Bizarrap',
     archivo: 'cancion1.mp3',
-    vinilo: 'vinilo.png',
+    vinilo: './img/canciones/vinilo.png',
     nota: '“Porque cada letra de esta canción describe exactamente lo que siento por ti.”'
   },
   {
     titulo: 'Por ti',
     artista: '3AM',
     archivo: 'cancion2.mp3',
-    vinilo: 'vinilo.png',
+    vinilo: './img/canciones/vinilo.png',
     nota: '“La escucho y automáticamente me acuerdo de tu sonrisa.”'
   },
   {
     titulo: 'A mi lado',
     artista: 'Ramma',
     archivo: 'cancion3.mp3',
-    vinilo: 'vinilo.png',
+    vinilo: './img/canciones/vinilo.png',
     nota: '“Para todos los viajes y tardes que nos faltan por vivir juntos.”'
   }
 ];
@@ -1532,50 +1609,42 @@ reasonBtn.addEventListener('click', () => {
 });
 
 // ============================================================================
-// 4B. TARJETAS RASPA Y GANA EN HTML5 CANVAS
+// 4B. NUESTRA PELÍCULA (VIDEO EN TIRA DE FILM ANTIGUA)
 // ============================================================================
-document.querySelectorAll('.scratch-canvas').forEach(canvas => {
-  const ctx = canvas.getContext('2d');
-  let scratching = false;
+const filmVideo = document.getElementById('filmVideo');
+const filmReel = document.getElementById('filmReel');
+const filmPlay = document.getElementById('filmPlay');
+const filmPlayLabel = document.getElementById('filmPlayLabel');
+const filmError = document.getElementById('filmError');
 
-  function setupScratch() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    grad.addColorStop(0, '#3a1d2c');
-    grad.addColorStop(1, '#1d1118');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = 'rgba(255, 210, 225, 0.85)';
-    ctx.font = '500 13px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(canvas.dataset.label || 'RASPA AQUÍ', canvas.width / 2, canvas.height / 2);
-  }
-  setupScratch();
-
-  function scratchAt(clientX, clientY) {
-    const rect = canvas.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath();
-    ctx.arc(x, y, 24, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  canvas.addEventListener('pointerdown', e => {
-    scratching = true;
-    scratchAt(e.clientX, e.clientY);
-  });
-  window.addEventListener('pointerup', () => { scratching = false; });
-  canvas.addEventListener('pointermove', e => {
-    if (!scratching) return;
-    scratchAt(e.clientX, e.clientY);
-  });
+filmPlay.addEventListener('click', () => {
+  filmVideo.play().catch(() => { filmError.style.display = 'block'; });
 });
+
+filmVideo.addEventListener('play', () => {
+  // Pausa la música del tocadiscos para que no se mezcle con el video
+  if (typeof pAudio !== 'undefined' && !pAudio.paused) {
+    pAudio.pause();
+    vinylDisc.classList.remove('spinning');
+    vinylStage.classList.remove('is-playing');
+    document.querySelectorAll('.track-row').forEach((r, i) => {
+      r.classList.remove('playing');
+      const ic = document.getElementById(`icon-${i}`);
+      if (ic) ic.textContent = '▶';
+    });
+  }
+  filmPlay.classList.add('hidden');
+  filmVideo.controls = true;
+  filmReel.classList.add('is-playing');
+});
+filmVideo.addEventListener('pause', () => filmReel.classList.remove('is-playing'));
+filmVideo.addEventListener('ended', () => {
+  filmReel.classList.remove('is-playing');
+  filmVideo.controls = false;
+  filmPlayLabel.textContent = 'Verla otra vez 💗';
+  filmPlay.classList.remove('hidden');
+});
+filmVideo.addEventListener('error', () => { filmError.style.display = 'block'; });
 
 // ============================================================================
 // 5. FONDO GALÁCTICO FINAL + TRANSICIÓN AL LIRIO
