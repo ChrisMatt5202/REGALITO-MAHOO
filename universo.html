@@ -952,25 +952,6 @@ if (!sessionStorage.getItem('universo_unlocked')) window.location.replace('index
     text-align: center;
     overflow: hidden;
   }
-  .galactic-finale::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 180px;
-    background: linear-gradient(to bottom, #050407 0%, rgba(5, 4, 7, 0) 100%);
-    z-index: 1;
-    pointer-events: none;
-  }
-  #galaxyCanvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    z-index: 0;
-  }
   .galactic-content {
     position: relative;
     z-index: 2;
@@ -1208,8 +1189,6 @@ if (!sessionStorage.getItem('universo_unlocked')) window.location.replace('index
      5. SECCIÓN FINAL GALÁCTICA -> LLEVA A LIRIO.HTML
      ======================================================================== -->
 <section class="galactic-finale" id="final">
-  <canvas id="galaxyCanvas"></canvas>
-
   <div class="galactic-content">
     <div class="photo-float photo-left">
       <img loading="lazy" decoding="async" src="./img/otros/foto1.png" alt="Foto 1" onerror="this.style.display='none'">
@@ -1661,44 +1640,8 @@ if ('IntersectionObserver' in window) {
 }
 
 // ============================================================================
-// 5. FONDO GALÁCTICO FINAL + TRANSICIÓN AL LIRIO
+// 5. ESTRELLAS DE FONDO + TRANSICIÓN AL LIRIO
 // ============================================================================
-const gCv = document.getElementById('galaxyCanvas');
-const gCtx = gCv.getContext('2d');
-let gW, gH, gDPR;
-
-function resizeGalaxy() {
-  const rect = gCv.parentElement.getBoundingClientRect();
-  gDPR = Math.min(window.devicePixelRatio || 1, 2);
-  gW = rect.width;
-  gH = rect.height;
-  gCv.width = gW * gDPR;
-  gCv.height = gH * gDPR;
-  gCtx.setTransform(gDPR, 0, 0, gDPR, 0, 0);
-}
-resizeGalaxy();
-// Se reajusta también cuando las fotos terminan de cargar y cambia la altura
-if ('ResizeObserver' in window) new ResizeObserver(resizeGalaxy).observe(gCv.parentElement);
-else addEventListener('resize', resizeGalaxy);
-
-// La galaxia solo se dibuja cuando está en pantalla
-let galaxyVisible = !('IntersectionObserver' in window);
-if (!galaxyVisible) {
-  new IntersectionObserver((entries) => {
-    galaxyVisible = entries[entries.length - 1].isIntersecting;
-  }).observe(gCv);
-}
-
-const gParticles = Array.from({ length: 58 }, () => ({
-  x: Math.random() * gW,
-  y: Math.random() * gH,
-  vx: (Math.random() - 0.5) * 0.14,
-  vy: (Math.random() - 0.5) * 0.14,
-  r: 0.9 + Math.random() * 1.25,
-  bright: Math.random() > 0.72,
-  phase: Math.random() * Math.PI * 2
-}));
-
 const sCv = document.getElementById('starfield');
 const sCtx = sCv.getContext('2d');
 let sW, sH;
@@ -1732,50 +1675,6 @@ function animLoop(now = 0) {
       sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
       sCtx.fill();
     }
-  }
-
-  if (!galaxyVisible) {
-    requestAnimationFrame(animLoop);
-    return;
-  }
-
-  gCtx.clearRect(0, 0, gW, gH);
-  for (let i = 0; i < gParticles.length; i++) {
-    const p = gParticles[i];
-    p.x += p.vx + Math.sin(gt * 0.6 + p.phase) * 0.05;
-    p.y += p.vy + Math.cos(gt * 0.5 + p.phase) * 0.05;
-    if (p.y < -12) p.y = gH + 12;
-    if (p.y > gH + 12) p.y = -12;
-    if (p.x < -12) p.x = gW + 12;
-    if (p.x > gW + 12) p.x = -12;
-
-    for (let j = i + 1; j < gParticles.length; j++) {
-      const q = gParticles[j];
-      const dx = p.x - q.x;
-      const dy = p.y - q.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist < 135) {
-        const lineAlpha = (1 - dist / 135) * 0.16;
-        gCtx.strokeStyle = `rgba(255, 255, 255, ${lineAlpha})`;
-        gCtx.lineWidth = 0.65;
-        gCtx.beginPath();
-        gCtx.moveTo(p.x, p.y);
-        gCtx.lineTo(q.x, q.y);
-        gCtx.stroke();
-      }
-    }
-
-    const alpha = (p.bright ? 0.48 : 0.24) + 0.22 * Math.sin(gt * 1.5 + p.phase);
-    if (p.bright) {
-      gCtx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.22})`;
-      gCtx.beginPath();
-      gCtx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
-      gCtx.fill();
-    }
-    gCtx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-    gCtx.beginPath();
-    gCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    gCtx.fill();
   }
 
   requestAnimationFrame(animLoop);
